@@ -1,38 +1,52 @@
 import asyncio
+import json
+import os
 from pathlib import Path
-from agents import Agent, Runner, function_tool
+from openai import AsyncOpenAI
 from playwright.async_api import async_playwright
 from policy import allowed
+from harness import run_loop
 
 async def patrol(origin, events):
+    client=AsyncOpenAI(timeout=30,max_retries=0)
+    instructions=Path("prompts/customer.md").read_text()+"\nReturn JSON with action (navigate, observe, finish), goal, memory (compact rolling summary), url for navigate, report for finish. Choose only visible links. Cite observed URLs. Do not claim confirmed defects."
     async with async_playwright() as p:
-        browser = await p.chromium.launch()
+        browser=await p.chromium.launch()
         try:
-            context = await browser.new_context(service_workers="block", accept_downloads=False)
+            context=await browser.new_context(service_workers="block",accept_downloads=False)
             async def route(r):
-                if r.request.method == "GET" and allowed(r.request.url, origin):
+                if r.request.method=="GET" and allowed(r.request.url,origin):
                     await r.continue_()
                 else:
                     await r.abort()
-            await context.route("**/*", route)
-            page = await context.new_page()
-            await page.goto(origin, timeout=15000)
-            @function_tool
-            async def observe() -> str:
-                """Read visible page text and available links."""
-                links = await page.locator("a[href]").evaluate_all("(els) => els.slice(0,80).map(e=>({text:e.innerText,url:e.href}))")
-                events.append({"action":"observe","url":page.url})
-                return str({"url":page.url,"text":(await page.locator("body").inner_text())[:8000],"links":[l for l in links if allowed(l["url"],origin)]})[:12000]
-            @function_tool
-            async def navigate(url: str) -> str:
-                """Visit an authorised link."""
-                if not allowed(url, origin):
-                    return "Blocked by origin policy"
-                await page.goto(url, timeout=15000)
-                events.append({"action":"navigate","url":page.url})
-                return "Navigation completed. Observe the page."
-            agent = Agent(name="Customer patrol", instructions=Path("prompts/customer.md").read_text(), tools=[observe,navigate])
-            result = await asyncio.wait_for(Runner.run(agent,"Explore this application as a customer.",max_turns=12), timeout=120)
-            return str(result.final_output)
+            await context.route("**/*",route)
+            page=await context.new_page()
+            await page.goto(origin,timeout=15000)
+            links=set()
+            async def observe():
+                nonlocal links
+                raw=await page.locator("a[href]:visible").evaluate_all("(els)=>els.slice(0,40).map(e=>({text:e.innerText.slice(0,120),url:e.href}))")
+                raw=[x for x in raw if allowed(x["url"],origin) and len(x["url"])<=500]
+                links={x["url"] for x in raw}
+                return {"url":page.url,"text":(await page.locator("body").inner_text())[:4000],"links":raw}
+            async def act(d):
+                if d["action"]=="observe":
+                    return "Observation refreshed"
+                url=d.get("url","")
+                if url not in links or not allowed(url,origin):
+                    return "Blocked: not an observed authorised link"
+                try:
+                    response=await page.goto(url,timeout=15000)
+                    return {"url":page.url,"status":response.status if response else None}
+                except Exception as e:
+                    return {"error":type(e).__name__}
+            async def decide(payload):
+                response=await client.chat.completions.create(model=os.getenv("QP_MODEL","gpt-4.1-mini"),messages=[{"role":"system","content":instructions},{"role":"user","content":payload}],response_format={"type":"json_object"},max_completion_tokens=1200)
+                u=response.usage
+                if u is None:
+                    raise RuntimeError("Missing usage")
+                return json.loads(response.choices[0].message.content),(u.prompt_tokens,u.completion_tokens)
+            return await asyncio.wait_for(run_loop(decide,observe,act,events),timeout=300)
         finally:
             await browser.close()
+            await client.close()
