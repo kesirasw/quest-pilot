@@ -14,7 +14,7 @@ async def execute(run):
     run["status"] = "running"
     try:
         run["observation"] = await patrol(run["origin"],run["events"])
-        run["status"] = "completed"
+        run["status"] = "completed" if run["observation"].get("termination") == "finished" else "incomplete"
     except Exception as exc:
         run["status"] = "failed"
         run["error"] = type(exc).__name__

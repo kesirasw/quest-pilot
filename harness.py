@@ -18,9 +18,9 @@ class State:
         self.recent = (self.recent + [str(result)[:500]])[-4:]
 
 def validate(d):
-    if not isinstance(d,dict) or d.get("action") not in {"navigate","finish","observe"}:
+    if not isinstance(d,dict) or d.get("action") not in {"navigate","finish","observe","interact"}:
         raise ValueError("Invalid action")
-    for key in ("goal","memory","url","report"):
+    for key in ("goal","memory","url","report","ref","operation","value"):
         if key in d and not isinstance(d[key],str):
             raise ValueError("Invalid field")
     return d

@@ -6,10 +6,11 @@ from openai import AsyncOpenAI
 from playwright.async_api import async_playwright
 from policy import allowed
 from harness import run_loop
+from browser_tools import BrowserTools
 
 async def patrol(origin, events):
     client=AsyncOpenAI(timeout=30,max_retries=0)
-    instructions=Path("prompts/customer.md").read_text()+"\nReturn JSON with action (navigate, observe, finish), goal, memory (compact rolling summary), url for navigate, report for finish. Choose only visible links. Cite observed URLs. Do not claim confirmed defects."
+    instructions=Path("prompts/customer.md").read_text()+"\nReturn JSON with action (navigate, observe, interact, finish), goal, memory (compact rolling summary), url for navigate, report for finish. Choose only visible links or current control refs. For interact supply ref, operation (click, fill, select), and value for fill/select. Use synthetic values only. Never submit transactions. Cite observed URLs. Do not claim confirmed defects."
     async with async_playwright() as p:
         browser=await p.chromium.launch()
         try:
@@ -23,13 +24,16 @@ async def patrol(origin, events):
             page=await context.new_page()
             await page.goto(origin,timeout=15000)
             links=set()
+            controls=BrowserTools(page)
             async def observe():
                 nonlocal links
                 raw=await page.locator("a[href]:visible").evaluate_all("(els)=>els.slice(0,40).map(e=>({text:e.innerText.slice(0,120),url:e.href}))")
                 raw=[x for x in raw if allowed(x["url"],origin) and len(x["url"])<=500]
                 links={x["url"] for x in raw}
-                return {"url":page.url,"text":(await page.locator("body").inner_text())[:4000],"links":raw}
+                return {"url":page.url,"text":(await page.locator("body").inner_text())[:4000],"links":raw,"controls":await controls.observe()}
             async def act(d):
+                if d["action"]=="interact":
+                    return await controls.act(d)
                 if d["action"]=="observe":
                     return "Observation refreshed"
                 url=d.get("url","")
