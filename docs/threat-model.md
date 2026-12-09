@@ -1,0 +1,2 @@
+# Threat model
+Untrusted page content may inject instructions. Tools enforce origin and method restrictions independently of prompts. Same-origin checks alone do not prevent DNS rebinding, side effects from GET or all browser network leaks. Run only against trusted authorised fixtures until external network isolation is implemented. Never expose this unauthenticated local API publicly. Model provider receives visible page text; use synthetic data only.
