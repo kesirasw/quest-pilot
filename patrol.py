@@ -9,7 +9,10 @@ from harness import run_loop
 from browser_tools import BrowserTools
 
 async def patrol(origin, events):
-    client=AsyncOpenAI(timeout=30,max_retries=0)
+    provider=os.getenv("QP_PROVIDER","openai")
+    if provider not in {"openai","copilot"}:
+        raise ValueError("Unknown provider")
+    client=AsyncOpenAI(timeout=30,max_retries=0) if provider=="openai" else None
     instructions=Path("prompts/customer.md").read_text()+"\nReturn JSON with action (navigate, observe, interact, finish), goal, memory (compact rolling summary), url for navigate, report for finish. Choose only visible links or current control refs. For interact supply ref, operation (click, fill, select), and value for fill/select. Use synthetic values only. Never submit transactions. Cite observed URLs. Do not claim confirmed defects."
     async with async_playwright() as p:
         browser=await p.chromium.launch()
@@ -50,7 +53,11 @@ async def patrol(origin, events):
                 if u is None:
                     raise RuntimeError("Missing usage")
                 return json.loads(response.choices[0].message.content),(u.prompt_tokens,u.completion_tokens)
+            if provider=="copilot":
+                from copilot_runtime import run_copilot
+                return await asyncio.wait_for(run_copilot(observe,act,events),timeout=300)
             return await asyncio.wait_for(run_loop(decide,observe,act,events),timeout=300)
         finally:
             await browser.close()
-            await client.close()
+            if client is not None:
+                await client.close()
