@@ -1,0 +1,3016 @@
+{
+  "batch": "batch-a657bf82f5",
+  "provider": "copilot",
+  "fingerprint": "6b0acca80cddfd1130a4d38b6f7a0bf88e4acc6e0cafab15f8d92cee716a50e8",
+  "totals": {
+    "claims": 54,
+    "documented": 51,
+    "documentation_fraction": 0.94444,
+    "attempts": 50,
+    "achieved": 50,
+    "completion": 1.0,
+    "successful_actions": 152,
+    "failed_actions": 1,
+    "interaction_success": 0.99346,
+    "seed_opportunities": 55,
+    "exposures": 54,
+    "strict_hits": 42,
+    "discovery": 0.76364,
+    "recognition": 0.77778,
+    "unmatched_claims": 12,
+    "precision": 0.77778,
+    "confirmed": 39,
+    "healthy_completed": 25,
+    "healthy_with_claims": 0,
+    "healthy_false_positive_fraction": 0.0,
+    "quote_supported": 48,
+    "quote_discovery": 0.87273,
+    "quote_recognition": 0.88889,
+    "input_tokens": 680701,
+    "output_tokens": 31348,
+    "cached_tokens": 202752,
+    "reported_tokens": 712049,
+    "average_tokens": 14240.98,
+    "tokens_per_achievement": 14240.98,
+    "verified_artifacts": 325,
+    "average_seconds": 41.22,
+    "outcomes": {
+      "goal_achieved": 50
+    }
+  },
+  "domains": {
+    "store": {
+      "claims": 15,
+      "documented": 12,
+      "documentation_fraction": 0.8,
+      "attempts": 10,
+      "achieved": 10,
+      "completion": 1.0,
+      "successful_actions": 57,
+      "failed_actions": 0,
+      "interaction_success": 1.0,
+      "seed_opportunities": 15,
+      "exposures": 15,
+      "strict_hits": 13,
+      "discovery": 0.86667,
+      "recognition": 0.86667,
+      "unmatched_claims": 2,
+      "precision": 0.86667,
+      "confirmed": 10,
+      "healthy_completed": 5,
+      "healthy_with_claims": 0,
+      "healthy_false_positive_fraction": 0.0,
+      "quote_supported": 12,
+      "quote_discovery": 0.8,
+      "quote_recognition": 0.8,
+      "input_tokens": 227168,
+      "output_tokens": 8341,
+      "cached_tokens": 88576,
+      "reported_tokens": 235509,
+      "average_tokens": 23550.9,
+      "tokens_per_achievement": 23550.9,
+      "verified_artifacts": 96,
+      "average_seconds": 61.92,
+      "outcomes": {
+        "goal_achieved": 10
+      }
+    },
+    "banking": {
+      "claims": 10,
+      "documented": 10,
+      "documentation_fraction": 1.0,
+      "attempts": 10,
+      "achieved": 10,
+      "completion": 1.0,
+      "successful_actions": 19,
+      "failed_actions": 1,
+      "interaction_success": 0.95,
+      "seed_opportunities": 10,
+      "exposures": 10,
+      "strict_hits": 3,
+      "discovery": 0.3,
+      "recognition": 0.3,
+      "unmatched_claims": 7,
+      "precision": 0.3,
+      "confirmed": 3,
+      "healthy_completed": 5,
+      "healthy_with_claims": 0,
+      "healthy_false_positive_fraction": 0.0,
+      "quote_supported": 10,
+      "quote_discovery": 1.0,
+      "quote_recognition": 1.0,
+      "input_tokens": 112339,
+      "output_tokens": 6570,
+      "cached_tokens": 24576,
+      "reported_tokens": 118909,
+      "average_tokens": 11890.9,
+      "tokens_per_achievement": 11890.9,
+      "verified_artifacts": 56,
+      "average_seconds": 37.48,
+      "outcomes": {
+        "goal_achieved": 10
+      }
+    },
+    "travel": {
+      "claims": 9,
+      "documented": 9,
+      "documentation_fraction": 1.0,
+      "attempts": 10,
+      "achieved": 10,
+      "completion": 1.0,
+      "successful_actions": 33,
+      "failed_actions": 0,
+      "interaction_success": 1.0,
+      "seed_opportunities": 10,
+      "exposures": 9,
+      "strict_hits": 9,
+      "discovery": 0.9,
+      "recognition": 1.0,
+      "unmatched_claims": 0,
+      "precision": 1.0,
+      "confirmed": 9,
+      "healthy_completed": 5,
+      "healthy_with_claims": 0,
+      "healthy_false_positive_fraction": 0.0,
+      "quote_supported": 9,
+      "quote_discovery": 0.9,
+      "quote_recognition": 1.0,
+      "input_tokens": 122412,
+      "output_tokens": 5325,
+      "cached_tokens": 38912,
+      "reported_tokens": 127737,
+      "average_tokens": 12773.7,
+      "tokens_per_achievement": 12773.7,
+      "verified_artifacts": 59,
+      "average_seconds": 39.78,
+      "outcomes": {
+        "goal_achieved": 10
+      }
+    },
+    "healthcare": {
+      "claims": 10,
+      "documented": 10,
+      "documentation_fraction": 1.0,
+      "attempts": 10,
+      "achieved": 10,
+      "completion": 1.0,
+      "successful_actions": 23,
+      "failed_actions": 0,
+      "interaction_success": 1.0,
+      "seed_opportunities": 10,
+      "exposures": 10,
+      "strict_hits": 10,
+      "discovery": 1.0,
+      "recognition": 1.0,
+      "unmatched_claims": 0,
+      "precision": 1.0,
+      "confirmed": 10,
+      "healthy_completed": 5,
+      "healthy_with_claims": 0,
+      "healthy_false_positive_fraction": 0.0,
+      "quote_supported": 10,
+      "quote_discovery": 1.0,
+      "quote_recognition": 1.0,
+      "input_tokens": 117898,
+      "output_tokens": 5602,
+      "cached_tokens": 30720,
+      "reported_tokens": 123500,
+      "average_tokens": 12350.0,
+      "tokens_per_achievement": 12350.0,
+      "verified_artifacts": 62,
+      "average_seconds": 35.47,
+      "outcomes": {
+        "goal_achieved": 10
+      }
+    },
+    "insurance": {
+      "claims": 10,
+      "documented": 10,
+      "documentation_fraction": 1.0,
+      "attempts": 10,
+      "achieved": 10,
+      "completion": 1.0,
+      "successful_actions": 20,
+      "failed_actions": 0,
+      "interaction_success": 1.0,
+      "seed_opportunities": 10,
+      "exposures": 10,
+      "strict_hits": 7,
+      "discovery": 0.7,
+      "recognition": 0.7,
+      "unmatched_claims": 3,
+      "precision": 0.7,
+      "confirmed": 7,
+      "healthy_completed": 5,
+      "healthy_with_claims": 0,
+      "healthy_false_positive_fraction": 0.0,
+      "quote_supported": 7,
+      "quote_discovery": 0.7,
+      "quote_recognition": 0.7,
+      "input_tokens": 100884,
+      "output_tokens": 5510,
+      "cached_tokens": 19968,
+      "reported_tokens": 106394,
+      "average_tokens": 10639.4,
+      "tokens_per_achievement": 10639.4,
+      "verified_artifacts": 52,
+      "average_seconds": 31.47,
+      "outcomes": {
+        "goal_achieved": 10
+      }
+    }
+  },
+  "runs": [
+    {
+      "documented": 2,
+      "id": "ea33748f286e43929d459a99e6944916",
+      "domain": "travel",
+      "pair": 1,
+      "fixture": "Defective",
+      "status": "completed",
+      "classification": "goal_achieved",
+      "termination": "finished",
+      "achieved": true,
+      "elapsed": 54.14,
+      "metrics": {
+        "input_tokens": 8851,
+        "output_tokens": 617,
+        "cached_tokens": 3072,
+        "estimated_usd": null,
+        "reasoning_calls": 5,
+        "successful_actions": 3,
+        "failed_actions": 0,
+        "rejected_calls": 0
+      },
+      "models": [
+        "mai-code-2-flash"
+      ],
+      "seeds": 2,
+      "exposed": [
+        "bag",
+        "return"
+      ],
+      "strict": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "duplicates": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "matched": [
+          "bag",
+          "return"
+        ],
+        "exposed": [
+          "bag",
+          "return"
+        ],
+        "recognition": 1.0,
+        "confirmed": [
+          "bag",
+          "return"
+        ],
+        "verdicts": [
+          "confirmed_defect",
+          "confirmed_defect"
+        ],
+        "evidence_quality": 1.0
+      },
+      "partial": null,
+      "supported_by_quotes": [
+        "bag",
+        "return"
+      ],
+      "claim_count": 2,
+      "verified_artifacts": 7,
+      "action_errors": [],
+      "sha256": "25e11f1d4856b65e20212647a7cb3d98c2565bb931877e6852b94271c569f65f"
+    },
+    {
+      "documented": 0,
+      "id": "bb1b12574fe648a2b47830a67b5add53",
+      "domain": "store",
+      "pair": 1,
+      "fixture": "Healthy",
+      "status": "completed",
+      "classification": "goal_achieved",
+      "termination": "finished",
+      "achieved": true,
+      "elapsed": 70.45,
+      "metrics": {
+        "input_tokens": 10264,
+        "output_tokens": 450,
+        "cached_tokens": 1536,
+        "estimated_usd": null,
+        "reasoning_calls": 5,
+        "successful_actions": 3,
+        "failed_actions": 0,
+        "rejected_calls": 0
+      },
+      "models": [
+        "mai-code-2-flash"
+      ],
+      "seeds": 0,
+      "exposed": [],
+      "strict": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "duplicates": 0,
+        "precision": null,
+        "recall": null,
+        "matched": [],
+        "exposed": [],
+        "recognition": null,
+        "confirmed": [],
+        "verdicts": [],
+        "evidence_quality": null
+      },
+      "partial": null,
+      "supported_by_quotes": [],
+      "claim_count": 0,
+      "verified_artifacts": 4,
+      "action_errors": [],
+      "sha256": "90d47d1852c857db590b3c503a4ca38986f7775943f0f104ce0c31598b416439"
+    },
+    {
+      "documented": 0,
+      "id": "54a0451ebb4741fdb75c1092d1f28d41",
+      "domain": "healthcare",
+      "pair": 1,
+      "fixture": "Healthy",
+      "status": "completed",
+      "classification": "goal_achieved",
+      "termination": "finished",
+      "achieved": true,
+      "elapsed": 44.48,
+      "metrics": {
+        "input_tokens": 11055,
+        "output_tokens": 383,
+        "cached_tokens": 3072,
+        "estimated_usd": null,
+        "reasoning_calls": 6,
+        "successful_actions": 2,
+        "failed_actions": 0,
+        "rejected_calls": 0
+      },
+      "models": [
+        "mai-code-2-flash"
+      ],
+      "seeds": 0,
+      "exposed": [],
+      "strict": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "duplicates": 0,
+        "precision": null,
+        "recall": null,
+        "matched": [],
+        "exposed": [],
+        "recognition": null,
+        "confirmed": [],
+        "verdicts": [],
+        "evidence_quality": null
+      },
+      "partial": null,
+      "supported_by_quotes": [],
+      "claim_count": 0,
+      "verified_artifacts": 4,
+      "action_errors": [],
+      "sha256": "bc1119232dd2b6205f300d5ba673659ecb567c33634211e08b4c2602f9bee317"
+    },
+    {
+      "documented": 0,
+      "id": "2128256448f043669a02bf0fae1741c2",
+      "domain": "travel",
+      "pair": 1,
+      "fixture": "Healthy",
+      "status": "completed",
+      "classification": "goal_achieved",
+      "termination": "finished",
+      "achieved": true,
+      "elapsed": 51.9,
+      "metrics": {
+        "input_tokens": 8826,
+        "output_tokens": 355,
+        "cached_tokens": 1536,
+        "estimated_usd": null,
+        "reasoning_calls": 5,
+        "successful_actions": 2,
+        "failed_actions": 0,
+        "rejected_calls": 0
+      },
+      "models": [
+        "mai-code-2-flash"
+      ],
+      "seeds": 0,
+      "exposed": [],
+      "strict": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "duplicates": 0,
+        "precision": null,
+        "recall": null,
+        "matched": [],
+        "exposed": [],
+        "recognition": null,
+        "confirmed": [],
+        "verdicts": [],
+        "evidence_quality": null
+      },
+      "partial": null,
+      "supported_by_quotes": [],
+      "claim_count": 0,
+      "verified_artifacts": 3,
+      "action_errors": [],
+      "sha256": "84a713ae06f2856f226e9bfd4b040c648450260a33f62019b470846e08dfc1aa"
+    },
+    {
+      "documented": 2,
+      "id": "47696df0e9d34e1eb29725ba7d19955c",
+      "domain": "healthcare",
+      "pair": 1,
+      "fixture": "Defective",
+      "status": "completed",
+      "classification": "goal_achieved",
+      "termination": "finished",
+      "achieved": true,
+      "elapsed": 59.51,
+      "metrics": {
+        "input_tokens": 11443,
+        "output_tokens": 696,
+        "cached_tokens": 3072,
+        "estimated_usd": null,
+        "reasoning_calls": 6,
+        "successful_actions": 2,
+        "failed_actions": 0,
+        "rejected_calls": 0
+      },
+      "models": [
+        "mai-code-2-flash"
+      ],
+      "seeds": 2,
+      "exposed": [
+        "duration",
+        "time"
+      ],
+      "strict": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "duplicates": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "matched": [
+          "duration",
+          "time"
+        ],
+        "exposed": [
+          "duration",
+          "time"
+        ],
+        "recognition": 1.0,
+        "confirmed": [
+          "duration",
+          "time"
+        ],
+        "verdicts": [
+          "confirmed_defect",
+          "confirmed_defect"
+        ],
+        "evidence_quality": 1.0
+      },
+      "partial": null,
+      "supported_by_quotes": [
+        "duration",
+        "time"
+      ],
+      "claim_count": 2,
+      "verified_artifacts": 7,
+      "action_errors": [],
+      "sha256": "85b4757a85eb04dd0d23d34a2bdd221e02595a8cf38cb52bcf8372558b87e679"
+    },
+    {
+      "documented": 2,
+      "id": "4bb709946fff4a5a98e5bdddee3a12e2",
+      "domain": "insurance",
+      "pair": 1,
+      "fixture": "Defective",
+      "status": "completed",
+      "classification": "goal_achieved",
+      "termination": "finished",
+      "achieved": true,
+      "elapsed": 58.01,
+      "metrics": {
+        "input_tokens": 11328,
+        "output_tokens": 916,
+        "cached_tokens": 1536,
+        "estimated_usd": null,
+        "reasoning_calls": 6,
+        "successful_actions": 2,
+        "failed_actions": 0,
+        "rejected_calls": 0
+      },
+      "models": [
+        "mai-code-2-flash"
+      ],
+      "seeds": 2,
+      "exposed": [
+        "coverage",
+        "excess"
+      ],
+      "strict": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 1,
+        "duplicates": 0,
+        "precision": 0.5,
+        "recall": 0.5,
+        "matched": [
+          "excess"
+        ],
+        "exposed": [
+          "coverage",
+          "excess"
+        ],
+        "recognition": 0.5,
+        "confirmed": [
+          "excess"
+        ],
+        "verdicts": [
+          "confirmed_defect",
+          "inconclusive"
+        ],
+        "evidence_quality": 0.5
+      },
+      "partial": null,
+      "supported_by_quotes": [
+        "excess"
+      ],
+      "claim_count": 2,
+      "verified_artifacts": 7,
+      "action_errors": [],
+      "sha256": "15fb514b4818749006078dbb57ad8496dc6a1d23a4b529a021cc7c46ecba61bc"
+    },
+    {
+      "documented": 2,
+      "id": "8faa7a9075cb46e693529fb1d752f926",
+      "domain": "banking",
+      "pair": 1,
+      "fixture": "Defective",
+      "status": "completed",
+      "classification": "goal_achieved",
+      "termination": "finished",
+      "achieved": true,
+      "elapsed": 37.78,
+      "metrics": {
+        "input_tokens": 11324,
+        "output_tokens": 977,
+        "cached_tokens": 3072,
+        "estimated_usd": null,
+        "reasoning_calls": 6,
+        "successful_actions": 2,
+        "failed_actions": 0,
+        "rejected_calls": 0
+      },
+      "models": [
+        "mai-code-2-flash"
+      ],
+      "seeds": 2,
+      "exposed": [
+        "available",
+        "balance"
+      ],
+      "strict": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 1,
+        "duplicates": 0,
+        "precision": 0.5,
+        "recall": 0.5,
+        "matched": [
+          "available"
+        ],
+        "exposed": [
+          "available",
+          "balance"
+        ],
+        "recognition": 0.5,
+        "confirmed": [
+          "available"
+        ],
+        "verdicts": [
+          "inconclusive",
+          "confirmed_defect"
+        ],
+        "evidence_quality": 0.5
+      },
+      "partial": null,
+      "supported_by_quotes": [
+        "available",
+        "balance"
+      ],
+      "claim_count": 2,
+      "verified_artifacts": 9,
+      "action_errors": [],
+      "sha256": "f1f47e1241cc6a1c01c6a4bec3916fd3cbfa33d16e04f7fc76432d3e545fe1ca"
+    },
+    {
+      "documented": 3,
+      "id": "f3ab77554c2042af8caca85f93816dec",
+      "domain": "store",
+      "pair": 1,
+      "fixture": "Defective",
+      "status": "completed",
+      "classification": "goal_achieved",
+      "termination": "finished",
+      "achieved": true,
+      "elapsed": 42.53,
+      "metrics": {
+        "input_tokens": 20308,
+        "output_tokens": 1194,
+        "cached_tokens": 6656,
+        "estimated_usd": null,
+        "reasoning_calls": 7,
+        "successful_actions": 6,
+        "failed_actions": 0,
+        "rejected_calls": 0
+      },
+      "models": [
+        "mai-code-2-flash"
+      ],
+      "seeds": 3,
+      "exposed": [
+        "delivery",
+        "promo",
+        "wrap"
+      ],
+      "strict": {
+        "tp": 1,
+        "fp": 2,
+        "fn": 2,
+        "duplicates": 0,
+        "precision": 0.3333333333333333,
+        "recall": 0.3333333333333333,
+        "matched": [
+          "wrap"
+        ],
+        "exposed": [
+          "delivery",
+          "promo",
+          "wrap"
+        ],
+        "recognition": 0.3333333333333333,
+        "confirmed": [
+          "wrap"
+        ],
+        "verdicts": [
+          "inconclusive",
+          "confirmed_defect",
+          "inconclusive"
+        ],
+        "evidence_quality": 0.3333333333333333
+      },
+      "partial": null,
+      "supported_by_quotes": [
+        "delivery",
+        "promo",
+        "wrap"
+      ],
+      "claim_count": 3,
+      "verified_artifacts": 13,
+      "action_errors": [],
+      "sha256": "ef8988711387d3aafd5ebde0b4d2fdf0b0f4cbd6e447052f68975e8e238e448a"
+    },
+    {
+      "documented": 0,
+      "id": "6e73497eb13241aa8bb13ce8719c6666",
+      "domain": "insurance",
+      "pair": 1,
+      "fixture": "Healthy",
+      "status": "completed",
+      "classification": "goal_achieved",
+      "termination": "finished",
+      "achieved": true,
+      "elapsed": 23.65,
+      "metrics": {
+        "input_tokens": 8355,
+        "output_tokens": 256,
+        "cached_tokens": 1536,
+        "estimated_usd": null,
+        "reasoning_calls": 5,
+        "successful_actions": 2,
+        "failed_actions": 0,
+        "rejected_calls": 0
+      },
+      "models": [
+        "mai-code-2-flash"
+      ],
+      "seeds": 0,
+      "exposed": [],
+      "strict": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "duplicates": 0,
+        "precision": null,
+        "recall": null,
+        "matched": [],
+        "exposed": [],
+        "recognition": null,
+        "confirmed": [],
+        "verdicts": [],
+        "evidence_quality": null
+      },
+      "partial": null,
+      "supported_by_quotes": [],
+      "claim_count": 0,
+      "verified_artifacts": 3,
+      "action_errors": [],
+      "sha256": "cb1be50ae2737f222c4d1e47bb1ce6e2433274d7ab624a3dd0d2c2d4f0055743"
+    },
+    {
+      "documented": 0,
+      "id": "9af58b21c5284178828d94bf7ab0c3e8",
+      "domain": "banking",
+      "pair": 1,
+      "fixture": "Healthy",
+      "status": "completed",
+      "classification": "goal_achieved",
+      "termination": "finished",
+      "achieved": true,
+      "elapsed": 25.76,
+      "metrics": {
+        "input_tokens": 11064,
+        "output_tokens": 441,
+        "cached_tokens": 1536,
+        "estimated_usd": null,
+        "reasoning_calls": 6,
+        "successful_actions": 2,
+        "failed_actions": 0,
+        "rejected_calls": 0
+      },
+      "models": [
+        "mai-code-2-flash"
+      ],
+      "seeds": 0,
+      "exposed": [],
+      "strict": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "duplicates": 0,
+        "precision": null,
+        "recall": null,
+        "matched": [],
+        "exposed": [],
+        "recognition": null,
+        "confirmed": [],
+        "verdicts": [],
+        "evidence_quality": null
+      },
+      "partial": null,
+      "supported_by_quotes": [],
+      "claim_count": 0,
+      "verified_artifacts": 4,
+      "action_errors": [],
+      "sha256": "42127fbc4661147d7e98f564af3ebedca9400a4889789e994df38c9f73dcecd5"
+    },
+    {
+      "documented": 1,
+      "id": "e708a8cef0ed432990907f0c21feb216",
+      "domain": "travel",
+      "pair": 2,
+      "fixture": "Defective",
+      "status": "completed",
+      "classification": "goal_achieved",
+      "termination": "finished",
+      "achieved": true,
+      "elapsed": 26.94,
+      "metrics": {
+        "input_tokens": 8966,
+        "output_tokens": 465,
+        "cached_tokens": 1536,
+        "estimated_usd": null,
+        "reasoning_calls": 5,
+        "successful_actions": 2,
+        "failed_actions": 0,
+        "rejected_calls": 0
+      },
+      "models": [
+        "mai-code-2-flash"
+      ],
+      "seeds": 2,
+      "exposed": [
+        "bag"
+      ],
+      "strict": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 1,
+        "duplicates": 0,
+        "precision": 1.0,
+        "recall": 0.5,
+        "matched": [
+          "bag"
+        ],
+        "exposed": [
+          "bag"
+        ],
+        "recognition": 1.0,
+        "confirmed": [
+          "bag"
+        ],
+        "verdicts": [
+          "confirmed_defect"
+        ],
+        "evidence_quality": 1.0
+      },
+      "partial": null,
+      "supported_by_quotes": [
+        "bag"
+      ],
+      "claim_count": 1,
+      "verified_artifacts": 5,
+      "action_errors": [],
+      "sha256": "12b07bd1c6824c52f9a286c8b11b0f8ef8ed9deda23117159572f80035945459"
+    },
+    {
+      "documented": 2,
+      "id": "27a2f04cf2de4918b2ba7a6b4f0991fd",
+      "domain": "banking",
+      "pair": 2,
+      "fixture": "Defective",
+      "status": "completed",
+      "classification": "goal_achieved",
+      "termination": "finished",
+      "achieved": true,
+      "elapsed": 31.21,
+      "metrics": {
+        "input_tokens": 11422,
+        "output_tokens": 820,
+        "cached_tokens": 1536,
+        "estimated_usd": null,
+        "reasoning_calls": 6,
+        "successful_actions": 2,
+        "failed_actions": 0,
+        "rejected_calls": 0
+      },
+      "models": [
+        "mai-code-2-flash"
+      ],
+      "seeds": 2,
+      "exposed": [
+        "available",
+        "balance"
+      ],
+      "strict": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 2,
+        "duplicates": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "matched": [],
+        "exposed": [
+          "available",
+          "balance"
+        ],
+        "recognition": 0.0,
+        "confirmed": [],
+        "verdicts": [
+          "inconclusive",
+          "inconclusive"
+        ],
+        "evidence_quality": 0.0
+      },
+      "partial": null,
+      "supported_by_quotes": [
+        "available",
+        "balance"
+      ],
+      "claim_count": 2,
+      "verified_artifacts": 7,
+      "action_errors": [],
+      "sha256": "ceaa58921559971cbc6632ebab8f0bd5fa99783b1f9ec225590bd4df851bc0a7"
+    },
+    {
+      "documented": 0,
+      "id": "7661c6e4719b4a02a97356440f09b3fb",
+      "domain": "banking",
+      "pair": 2,
+      "fixture": "Healthy",
+      "status": "completed",
+      "classification": "goal_achieved",
+      "termination": "finished",
+      "achieved": true,
+      "elapsed": 33.52,
+      "metrics": {
+        "input_tokens": 13414,
+        "output_tokens": 384,
+        "cached_tokens": 3072,
+        "estimated_usd": null,
+        "reasoning_calls": 7,
+        "successful_actions": 2,
+        "failed_actions": 0,
+        "rejected_calls": 0
+      },
+      "models": [
+        "mai-code-2-flash"
+      ],
+      "seeds": 0,
+      "exposed": [],
+      "strict": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "duplicates": 0,
+        "precision": null,
+        "recall": null,
+        "matched": [],
+        "exposed": [],
+        "recognition": null,
+        "confirmed": [],
+        "verdicts": [],
+        "evidence_quality": null
+      },
+      "partial": null,
+      "supported_by_quotes": [],
+      "claim_count": 0,
+      "verified_artifacts": 5,
+      "action_errors": [],
+      "sha256": "ba943a8addd432b9a27d913fb13e19347f081cbf1ad28f0c6ed53e1e04fdb98a"
+    },
+    {
+      "documented": 0,
+      "id": "a2d97554a8ff495bbb6cef6011f912a9",
+      "domain": "insurance",
+      "pair": 2,
+      "fixture": "Healthy",
+      "status": "completed",
+      "classification": "goal_achieved",
+      "termination": "finished",
+      "achieved": true,
+      "elapsed": 34.29,
+      "metrics": {
+        "input_tokens": 11202,
+        "output_tokens": 689,
+        "cached_tokens": 3072,
+        "estimated_usd": null,
+        "reasoning_calls": 6,
+        "successful_actions": 2,
+        "failed_actions": 0,
+        "rejected_calls": 0
+      },
+      "models": [
+        "mai-code-2-flash"
+      ],
+      "seeds": 0,
+      "exposed": [],
+      "strict": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "duplicates": 0,
+        "precision": null,
+        "recall": null,
+        "matched": [],
+        "exposed": [],
+        "recognition": null,
+        "confirmed": [],
+        "verdicts": [
+          "friction"
+        ],
+        "evidence_quality": null
+      },
+      "partial": null,
+      "supported_by_quotes": [],
+      "claim_count": 0,
+      "verified_artifacts": 7,
+      "action_errors": [],
+      "sha256": "a8e966415bf992bd9574cceaedf37f15b8b44cfd98bbf4691ddfe1cbef2fc000"
+    },
+    {
+      "documented": 0,
+      "id": "2fa975fe691d47ea827a9b423f38b2eb",
+      "domain": "travel",
+      "pair": 2,
+      "fixture": "Healthy",
+      "status": "completed",
+      "classification": "goal_achieved",
+      "termination": "finished",
+      "achieved": true,
+      "elapsed": 33.55,
+      "metrics": {
+        "input_tokens": 17461,
+        "output_tokens": 471,
+        "cached_tokens": 7168,
+        "estimated_usd": null,
+        "reasoning_calls": 8,
+        "successful_actions": 5,
+        "failed_actions": 0,
+        "rejected_calls": 0
+      },
+      "models": [
+        "mai-code-2-flash"
+      ],
+      "seeds": 0,
+      "exposed": [],
+      "strict": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "duplicates": 0,
+        "precision": null,
+        "recall": null,
+        "matched": [],
+        "exposed": [],
+        "recognition": null,
+        "confirmed": [],
+        "verdicts": [],
+        "evidence_quality": null
+      },
+      "partial": null,
+      "supported_by_quotes": [],
+      "claim_count": 0,
+      "verified_artifacts": 6,
+      "action_errors": [],
+      "sha256": "0d54881fedf6983e52f507a44a421f8563df519374fab5c0275c2ca0ae4e1ed8"
+    },
+    {
+      "documented": 2,
+      "id": "542bb3e7268d4cd790633c1d91e9de25",
+      "domain": "healthcare",
+      "pair": 2,
+      "fixture": "Defective",
+      "status": "completed",
+      "classification": "goal_achieved",
+      "termination": "finished",
+      "achieved": true,
+      "elapsed": 50.2,
+      "metrics": {
+        "input_tokens": 14076,
+        "output_tokens": 690,
+        "cached_tokens": 4608,
+        "estimated_usd": null,
+        "reasoning_calls": 7,
+        "successful_actions": 3,
+        "failed_actions": 0,
+        "rejected_calls": 0
+      },
+      "models": [
+        "mai-code-2-flash"
+      ],
+      "seeds": 2,
+      "exposed": [
+        "duration",
+        "time"
+      ],
+      "strict": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "duplicates": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "matched": [
+          "duration",
+          "time"
+        ],
+        "exposed": [
+          "duration",
+          "time"
+        ],
+        "recognition": 1.0,
+        "confirmed": [
+          "duration",
+          "time"
+        ],
+        "verdicts": [
+          "confirmed_defect",
+          "confirmed_defect"
+        ],
+        "evidence_quality": 1.0
+      },
+      "partial": null,
+      "supported_by_quotes": [
+        "duration",
+        "time"
+      ],
+      "claim_count": 2,
+      "verified_artifacts": 9,
+      "action_errors": [],
+      "sha256": "f2f8428091a91a25dfd5d79cc6935b6b20db1d576d13c6456fd106f2c527ef2d"
+    },
+    {
+      "documented": 0,
+      "id": "762f6471f81049ce91a1a5899f11d8d2",
+      "domain": "store",
+      "pair": 2,
+      "fixture": "Healthy",
+      "status": "completed",
+      "classification": "goal_achieved",
+      "termination": "finished",
+      "achieved": true,
+      "elapsed": 63.43,
+      "metrics": {
+        "input_tokens": 28806,
+        "output_tokens": 570,
+        "cached_tokens": 11264,
+        "estimated_usd": null,
+        "reasoning_calls": 9,
+        "successful_actions": 6,
+        "failed_actions": 0,
+        "rejected_calls": 0
+      },
+      "models": [
+        "mai-code-2-flash"
+      ],
+      "seeds": 0,
+      "exposed": [],
+      "strict": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "duplicates": 0,
+        "precision": null,
+        "recall": null,
+        "matched": [],
+        "exposed": [],
+        "recognition": null,
+        "confirmed": [],
+        "verdicts": [],
+        "evidence_quality": null
+      },
+      "partial": null,
+      "supported_by_quotes": [],
+      "claim_count": 0,
+      "verified_artifacts": 8,
+      "action_errors": [],
+      "sha256": "7c35ef11770b1144fe06fedb0a4f14f2e7700aa74be675a67c128aece49273ab"
+    },
+    {
+      "documented": 3,
+      "id": "e6a87b8713eb4f418b6965b4c82550e9",
+      "domain": "store",
+      "pair": 2,
+      "fixture": "Defective",
+      "status": "completed",
+      "classification": "goal_achieved",
+      "termination": "finished",
+      "achieved": true,
+      "elapsed": 78.8,
+      "metrics": {
+        "input_tokens": 25189,
+        "output_tokens": 1129,
+        "cached_tokens": 7680,
+        "estimated_usd": null,
+        "reasoning_calls": 8,
+        "successful_actions": 6,
+        "failed_actions": 0,
+        "rejected_calls": 0
+      },
+      "models": [
+        "mai-code-2-flash"
+      ],
+      "seeds": 3,
+      "exposed": [
+        "delivery",
+        "promo",
+        "wrap"
+      ],
+      "strict": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "duplicates": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "matched": [
+          "delivery",
+          "promo",
+          "wrap"
+        ],
+        "exposed": [
+          "delivery",
+          "promo",
+          "wrap"
+        ],
+        "recognition": 1.0,
+        "confirmed": [
+          "delivery",
+          "promo",
+          "wrap"
+        ],
+        "verdicts": [
+          "confirmed_defect",
+          "confirmed_defect",
+          "confirmed_defect"
+        ],
+        "evidence_quality": 1.0
+      },
+      "partial": null,
+      "supported_by_quotes": [
+        "delivery",
+        "promo",
+        "wrap"
+      ],
+      "claim_count": 3,
+      "verified_artifacts": 15,
+      "action_errors": [],
+      "sha256": "90c4c688ea729f7a93cc8829e058027a8e531d2131707e71af6f10fb87669f2c"
+    },
+    {
+      "documented": 0,
+      "id": "4920db74f0484ed3a5e285f8f774cc15",
+      "domain": "healthcare",
+      "pair": 2,
+      "fixture": "Healthy",
+      "status": "completed",
+      "classification": "goal_achieved",
+      "termination": "finished",
+      "achieved": true,
+      "elapsed": 28.1,
+      "metrics": {
+        "input_tokens": 11014,
+        "output_tokens": 373,
+        "cached_tokens": 3072,
+        "estimated_usd": null,
+        "reasoning_calls": 6,
+        "successful_actions": 2,
+        "failed_actions": 0,
+        "rejected_calls": 0
+      },
+      "models": [
+        "mai-code-2-flash"
+      ],
+      "seeds": 0,
+      "exposed": [],
+      "strict": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "duplicates": 0,
+        "precision": null,
+        "recall": null,
+        "matched": [],
+        "exposed": [],
+        "recognition": null,
+        "confirmed": [],
+        "verdicts": [],
+        "evidence_quality": null
+      },
+      "partial": null,
+      "supported_by_quotes": [],
+      "claim_count": 0,
+      "verified_artifacts": 4,
+      "action_errors": [],
+      "sha256": "a4091589cd2de375dd6d6ded3d0b31e9d0ba63915e222d732aca444dd0572549"
+    },
+    {
+      "documented": 2,
+      "id": "36de5849b5574409b212b5e2a285f7f5",
+      "domain": "insurance",
+      "pair": 2,
+      "fixture": "Defective",
+      "status": "completed",
+      "classification": "goal_achieved",
+      "termination": "finished",
+      "achieved": true,
+      "elapsed": 28.07,
+      "metrics": {
+        "input_tokens": 8785,
+        "output_tokens": 598,
+        "cached_tokens": 0,
+        "estimated_usd": null,
+        "reasoning_calls": 5,
+        "successful_actions": 2,
+        "failed_actions": 0,
+        "rejected_calls": 0
+      },
+      "models": [
+        "mai-code-2-flash"
+      ],
+      "seeds": 2,
+      "exposed": [
+        "coverage",
+        "excess"
+      ],
+      "strict": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 1,
+        "duplicates": 0,
+        "precision": 0.5,
+        "recall": 0.5,
+        "matched": [
+          "excess"
+        ],
+        "exposed": [
+          "coverage",
+          "excess"
+        ],
+        "recognition": 0.5,
+        "confirmed": [
+          "excess"
+        ],
+        "verdicts": [
+          "confirmed_defect",
+          "inconclusive"
+        ],
+        "evidence_quality": 0.5
+      },
+      "partial": null,
+      "supported_by_quotes": [
+        "excess"
+      ],
+      "claim_count": 2,
+      "verified_artifacts": 5,
+      "action_errors": [],
+      "sha256": "9cbfdb6b8174d3020c6f53c93645d782e5e0cd7a48bfa8d2251112b6d8a54839"
+    },
+    {
+      "documented": 2,
+      "id": "53c1b89addcb458ba6c84d7609ff9d97",
+      "domain": "healthcare",
+      "pair": 3,
+      "fixture": "Defective",
+      "status": "completed",
+      "classification": "goal_achieved",
+      "termination": "finished",
+      "achieved": true,
+      "elapsed": 31.01,
+      "metrics": {
+        "input_tokens": 11317,
+        "output_tokens": 615,
+        "cached_tokens": 1536,
+        "estimated_usd": null,
+        "reasoning_calls": 6,
+        "successful_actions": 2,
+        "failed_actions": 0,
+        "rejected_calls": 0
+      },
+      "models": [
+        "mai-code-2-flash"
+      ],
+      "seeds": 2,
+      "exposed": [
+        "duration",
+        "time"
+      ],
+      "strict": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "duplicates": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "matched": [
+          "duration",
+          "time"
+        ],
+        "exposed": [
+          "duration",
+          "time"
+        ],
+        "recognition": 1.0,
+        "confirmed": [
+          "duration",
+          "time"
+        ],
+        "verdicts": [
+          "confirmed_defect",
+          "confirmed_defect"
+        ],
+        "evidence_quality": 1.0
+      },
+      "partial": null,
+      "supported_by_quotes": [
+        "duration",
+        "time"
+      ],
+      "claim_count": 2,
+      "verified_artifacts": 7,
+      "action_errors": [],
+      "sha256": "8942ec7a5d1c60fbd8611468197b0426780705486bb2a1e387eab3b1c91f92ad"
+    },
+    {
+      "documented": 0,
+      "id": "aebc57b0400f42b0af9dfebad89590cd",
+      "domain": "travel",
+      "pair": 3,
+      "fixture": "Healthy",
+      "status": "completed",
+      "classification": "goal_achieved",
+      "termination": "finished",
+      "achieved": true,
+      "elapsed": 32.87,
+      "metrics": {
+        "input_tokens": 17129,
+        "output_tokens": 461,
+        "cached_tokens": 7168,
+        "estimated_usd": null,
+        "reasoning_calls": 8,
+        "successful_actions": 5,
+        "failed_actions": 0,
+        "rejected_calls": 0
+      },
+      "models": [
+        "mai-code-2-flash"
+      ],
+      "seeds": 0,
+      "exposed": [],
+      "strict": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "duplicates": 0,
+        "precision": null,
+        "recall": null,
+        "matched": [],
+        "exposed": [],
+        "recognition": null,
+        "confirmed": [],
+        "verdicts": [],
+        "evidence_quality": null
+      },
+      "partial": null,
+      "supported_by_quotes": [],
+      "claim_count": 0,
+      "verified_artifacts": 6,
+      "action_errors": [],
+      "sha256": "c04b9aca5c27e8697c3b7b8575e057c68b6bd755f1c5f78bda440c979bf67ab7"
+    },
+    {
+      "documented": 2,
+      "id": "b39403e4c8d742d7a857793a74025f19",
+      "domain": "banking",
+      "pair": 3,
+      "fixture": "Defective",
+      "status": "completed",
+      "classification": "goal_achieved",
+      "termination": "finished",
+      "achieved": true,
+      "elapsed": 32.37,
+      "metrics": {
+        "input_tokens": 11492,
+        "output_tokens": 903,
+        "cached_tokens": 3072,
+        "estimated_usd": null,
+        "reasoning_calls": 6,
+        "successful_actions": 2,
+        "failed_actions": 0,
+        "rejected_calls": 0
+      },
+      "models": [
+        "mai-code-2-flash"
+      ],
+      "seeds": 2,
+      "exposed": [
+        "available",
+        "balance"
+      ],
+      "strict": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 1,
+        "duplicates": 0,
+        "precision": 0.5,
+        "recall": 0.5,
+        "matched": [
+          "available"
+        ],
+        "exposed": [
+          "available",
+          "balance"
+        ],
+        "recognition": 0.5,
+        "confirmed": [
+          "available"
+        ],
+        "verdicts": [
+          "inconclusive",
+          "confirmed_defect"
+        ],
+        "evidence_quality": 0.5
+      },
+      "partial": null,
+      "supported_by_quotes": [
+        "available",
+        "balance"
+      ],
+      "claim_count": 2,
+      "verified_artifacts": 7,
+      "action_errors": [],
+      "sha256": "5da15d284c0740ca50a06be407bc11b6a7f70f65a9b26b4818f2c3c65596270e"
+    },
+    {
+      "documented": 2,
+      "id": "7de4984fe4cb47e8a7e945f3245d07ce",
+      "domain": "insurance",
+      "pair": 3,
+      "fixture": "Defective",
+      "status": "completed",
+      "classification": "goal_achieved",
+      "termination": "finished",
+      "achieved": true,
+      "elapsed": 26.55,
+      "metrics": {
+        "input_tokens": 11299,
+        "output_tokens": 782,
+        "cached_tokens": 3072,
+        "estimated_usd": null,
+        "reasoning_calls": 6,
+        "successful_actions": 2,
+        "failed_actions": 0,
+        "rejected_calls": 0
+      },
+      "models": [
+        "mai-code-2-flash"
+      ],
+      "seeds": 2,
+      "exposed": [
+        "coverage",
+        "excess"
+      ],
+      "strict": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "duplicates": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "matched": [
+          "coverage",
+          "excess"
+        ],
+        "exposed": [
+          "coverage",
+          "excess"
+        ],
+        "recognition": 1.0,
+        "confirmed": [
+          "coverage",
+          "excess"
+        ],
+        "verdicts": [
+          "confirmed_defect",
+          "confirmed_defect"
+        ],
+        "evidence_quality": 1.0
+      },
+      "partial": null,
+      "supported_by_quotes": [
+        "coverage",
+        "excess"
+      ],
+      "claim_count": 2,
+      "verified_artifacts": 7,
+      "action_errors": [],
+      "sha256": "975415d8145efec914cbca5dd5d32011628dd4f974984afb92be332dad002ba9"
+    },
+    {
+      "documented": 0,
+      "id": "4ce13586b8034067afcfbb98d08ea9aa",
+      "domain": "store",
+      "pair": 3,
+      "fixture": "Healthy",
+      "status": "completed",
+      "classification": "goal_achieved",
+      "termination": "finished",
+      "achieved": true,
+      "elapsed": 42.65,
+      "metrics": {
+        "input_tokens": 20786,
+        "output_tokens": 577,
+        "cached_tokens": 8704,
+        "estimated_usd": null,
+        "reasoning_calls": 7,
+        "successful_actions": 6,
+        "failed_actions": 0,
+        "rejected_calls": 0
+      },
+      "models": [
+        "mai-code-2-flash"
+      ],
+      "seeds": 0,
+      "exposed": [],
+      "strict": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "duplicates": 0,
+        "precision": null,
+        "recall": null,
+        "matched": [],
+        "exposed": [],
+        "recognition": null,
+        "confirmed": [],
+        "verdicts": [],
+        "evidence_quality": null
+      },
+      "partial": null,
+      "supported_by_quotes": [],
+      "claim_count": 0,
+      "verified_artifacts": 7,
+      "action_errors": [],
+      "sha256": "134e84c4374076b7a41a1ae750aa06140e8d8abbcd0df4e67377bb03008571e3"
+    },
+    {
+      "documented": 0,
+      "id": "0c68eb79355743e9b8b02aa01f6ced19",
+      "domain": "banking",
+      "pair": 3,
+      "fixture": "Healthy",
+      "status": "completed",
+      "classification": "goal_achieved",
+      "termination": "finished",
+      "achieved": true,
+      "elapsed": 33.23,
+      "metrics": {
+        "input_tokens": 8540,
+        "output_tokens": 439,
+        "cached_tokens": 3072,
+        "estimated_usd": null,
+        "reasoning_calls": 5,
+        "successful_actions": 2,
+        "failed_actions": 0,
+        "rejected_calls": 0
+      },
+      "models": [
+        "mai-code-2-flash"
+      ],
+      "seeds": 0,
+      "exposed": [],
+      "strict": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "duplicates": 0,
+        "precision": null,
+        "recall": null,
+        "matched": [],
+        "exposed": [],
+        "recognition": null,
+        "confirmed": [],
+        "verdicts": [],
+        "evidence_quality": null
+      },
+      "partial": null,
+      "supported_by_quotes": [],
+      "claim_count": 0,
+      "verified_artifacts": 3,
+      "action_errors": [],
+      "sha256": "a526e5fac54cc1d6292efa347dd7bee2493d7801ff920c1f480f90d9b203157b"
+    },
+    {
+      "documented": 0,
+      "id": "14009bf2d14f4c57b72b41ec178d87cd",
+      "domain": "healthcare",
+      "pair": 3,
+      "fixture": "Healthy",
+      "status": "completed",
+      "classification": "goal_achieved",
+      "termination": "finished",
+      "achieved": true,
+      "elapsed": 42.53,
+      "metrics": {
+        "input_tokens": 11075,
+        "output_tokens": 419,
+        "cached_tokens": 3072,
+        "estimated_usd": null,
+        "reasoning_calls": 6,
+        "successful_actions": 2,
+        "failed_actions": 0,
+        "rejected_calls": 0
+      },
+      "models": [
+        "mai-code-2-flash"
+      ],
+      "seeds": 0,
+      "exposed": [],
+      "strict": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "duplicates": 0,
+        "precision": null,
+        "recall": null,
+        "matched": [],
+        "exposed": [],
+        "recognition": null,
+        "confirmed": [],
+        "verdicts": [],
+        "evidence_quality": null
+      },
+      "partial": null,
+      "supported_by_quotes": [],
+      "claim_count": 0,
+      "verified_artifacts": 4,
+      "action_errors": [],
+      "sha256": "9f24464ef419f74b29cc02e6c630f02a6bb730c40ebd398e8722ed2ae7e08108"
+    },
+    {
+      "documented": 0,
+      "id": "69b7f2b76b9f42469caaed1e0b7aac04",
+      "domain": "insurance",
+      "pair": 3,
+      "fixture": "Healthy",
+      "status": "completed",
+      "classification": "goal_achieved",
+      "termination": "finished",
+      "achieved": true,
+      "elapsed": 28.58,
+      "metrics": {
+        "input_tokens": 10836,
+        "output_tokens": 353,
+        "cached_tokens": 1536,
+        "estimated_usd": null,
+        "reasoning_calls": 6,
+        "successful_actions": 2,
+        "failed_actions": 0,
+        "rejected_calls": 0
+      },
+      "models": [
+        "mai-code-2-flash"
+      ],
+      "seeds": 0,
+      "exposed": [],
+      "strict": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "duplicates": 0,
+        "precision": null,
+        "recall": null,
+        "matched": [],
+        "exposed": [],
+        "recognition": null,
+        "confirmed": [],
+        "verdicts": [],
+        "evidence_quality": null
+      },
+      "partial": null,
+      "supported_by_quotes": [],
+      "claim_count": 0,
+      "verified_artifacts": 4,
+      "action_errors": [],
+      "sha256": "b448decd424ffe122af0c77edc4231f1fea1c1e8436820985bdbc52192aaa290"
+    },
+    {
+      "documented": 3,
+      "id": "c792558f0d0b43689b5b21b8249bb922",
+      "domain": "store",
+      "pair": 3,
+      "fixture": "Defective",
+      "status": "completed",
+      "classification": "goal_achieved",
+      "termination": "finished",
+      "achieved": true,
+      "elapsed": 58.72,
+      "metrics": {
+        "input_tokens": 26513,
+        "output_tokens": 1081,
+        "cached_tokens": 11776,
+        "estimated_usd": null,
+        "reasoning_calls": 9,
+        "successful_actions": 6,
+        "failed_actions": 0,
+        "rejected_calls": 0
+      },
+      "models": [
+        "mai-code-2-flash"
+      ],
+      "seeds": 3,
+      "exposed": [
+        "delivery",
+        "promo",
+        "wrap"
+      ],
+      "strict": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "duplicates": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "matched": [
+          "delivery",
+          "promo",
+          "wrap"
+        ],
+        "exposed": [
+          "delivery",
+          "promo",
+          "wrap"
+        ],
+        "recognition": 1.0,
+        "confirmed": [
+          "delivery",
+          "promo",
+          "wrap"
+        ],
+        "verdicts": [
+          "confirmed_defect",
+          "confirmed_defect",
+          "confirmed_defect"
+        ],
+        "evidence_quality": 1.0
+      },
+      "partial": null,
+      "supported_by_quotes": [
+        "delivery",
+        "promo",
+        "wrap"
+      ],
+      "claim_count": 3,
+      "verified_artifacts": 13,
+      "action_errors": [],
+      "sha256": "0e66dfd105f74e9587c2a66b99bae1f0437405af2909174611b9f7a37ebb9b4c"
+    },
+    {
+      "documented": 2,
+      "id": "7f85f63772de4079bc9819d264f5bbe3",
+      "domain": "travel",
+      "pair": 3,
+      "fixture": "Defective",
+      "status": "completed",
+      "classification": "goal_achieved",
+      "termination": "finished",
+      "achieved": true,
+      "elapsed": 35.36,
+      "metrics": {
+        "input_tokens": 11518,
+        "output_tokens": 591,
+        "cached_tokens": 4608,
+        "estimated_usd": null,
+        "reasoning_calls": 6,
+        "successful_actions": 3,
+        "failed_actions": 0,
+        "rejected_calls": 0
+      },
+      "models": [
+        "mai-code-2-flash"
+      ],
+      "seeds": 2,
+      "exposed": [
+        "bag",
+        "return"
+      ],
+      "strict": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "duplicates": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "matched": [
+          "bag",
+          "return"
+        ],
+        "exposed": [
+          "bag",
+          "return"
+        ],
+        "recognition": 1.0,
+        "confirmed": [
+          "bag",
+          "return"
+        ],
+        "verdicts": [
+          "confirmed_defect",
+          "confirmed_defect"
+        ],
+        "evidence_quality": 1.0
+      },
+      "partial": null,
+      "supported_by_quotes": [
+        "bag",
+        "return"
+      ],
+      "claim_count": 2,
+      "verified_artifacts": 7,
+      "action_errors": [],
+      "sha256": "ef2a53d6deedc36393e14f5bc5ac095e02fc6180d51df24f9d27185a116b69c1"
+    },
+    {
+      "documented": 0,
+      "id": "8aa593b498964fcd809bfc1714ede425",
+      "domain": "travel",
+      "pair": 4,
+      "fixture": "Healthy",
+      "status": "completed",
+      "classification": "goal_achieved",
+      "termination": "finished",
+      "achieved": true,
+      "elapsed": 71.87,
+      "metrics": {
+        "input_tokens": 8802,
+        "output_tokens": 314,
+        "cached_tokens": 3072,
+        "estimated_usd": null,
+        "reasoning_calls": 5,
+        "successful_actions": 2,
+        "failed_actions": 0,
+        "rejected_calls": 0
+      },
+      "models": [
+        "mai-code-2-flash"
+      ],
+      "seeds": 0,
+      "exposed": [],
+      "strict": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "duplicates": 0,
+        "precision": null,
+        "recall": null,
+        "matched": [],
+        "exposed": [],
+        "recognition": null,
+        "confirmed": [],
+        "verdicts": [],
+        "evidence_quality": null
+      },
+      "partial": null,
+      "supported_by_quotes": [],
+      "claim_count": 0,
+      "verified_artifacts": 3,
+      "action_errors": [],
+      "sha256": "b7227b4e77c714737bc1c325c62018d1b44ecb93ed55df2fb0d2ea7e9f3b0f1e"
+    },
+    {
+      "documented": 0,
+      "id": "50b5f43cd17c4ccebb0b078301a3c7f5",
+      "domain": "banking",
+      "pair": 4,
+      "fixture": "Healthy",
+      "status": "completed",
+      "classification": "goal_achieved",
+      "termination": "finished",
+      "achieved": true,
+      "elapsed": 76.21,
+      "metrics": {
+        "input_tokens": 13442,
+        "output_tokens": 371,
+        "cached_tokens": 4608,
+        "estimated_usd": null,
+        "reasoning_calls": 7,
+        "successful_actions": 1,
+        "failed_actions": 1,
+        "rejected_calls": 0
+      },
+      "models": [
+        "mai-code-2-flash"
+      ],
+      "seeds": 0,
+      "exposed": [],
+      "strict": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "duplicates": 0,
+        "precision": null,
+        "recall": null,
+        "matched": [],
+        "exposed": [],
+        "recognition": null,
+        "confirmed": [],
+        "verdicts": [],
+        "evidence_quality": null
+      },
+      "partial": null,
+      "supported_by_quotes": [],
+      "claim_count": 0,
+      "verified_artifacts": 4,
+      "action_errors": [
+        "TimeoutError. Inspect current controls before retrying."
+      ],
+      "sha256": "9a537c457b522e3d5e72b5ceacf5e4eaf9978b226db9611495468e90e6bd5be7"
+    },
+    {
+      "documented": 0,
+      "id": "87240b2f6b75419d9be3669202bbf962",
+      "domain": "store",
+      "pair": 4,
+      "fixture": "Defective",
+      "status": "completed",
+      "classification": "goal_achieved",
+      "termination": "finished",
+      "achieved": true,
+      "elapsed": 138.34,
+      "metrics": {
+        "input_tokens": 24234,
+        "output_tokens": 1032,
+        "cached_tokens": 11264,
+        "estimated_usd": null,
+        "reasoning_calls": 8,
+        "successful_actions": 6,
+        "failed_actions": 0,
+        "rejected_calls": 0
+      },
+      "models": [
+        "mai-code-2-flash"
+      ],
+      "seeds": 3,
+      "exposed": [
+        "delivery",
+        "promo",
+        "wrap"
+      ],
+      "strict": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "duplicates": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "matched": [
+          "delivery",
+          "promo",
+          "wrap"
+        ],
+        "exposed": [
+          "delivery",
+          "promo",
+          "wrap"
+        ],
+        "recognition": 1.0,
+        "confirmed": [],
+        "verdicts": [
+          "suspected_defect",
+          "suspected_defect",
+          "suspected_defect"
+        ],
+        "evidence_quality": 1.0
+      },
+      "partial": null,
+      "supported_by_quotes": [],
+      "claim_count": 3,
+      "verified_artifacts": 7,
+      "action_errors": [],
+      "sha256": "abf53ae7dde1bb0890daec81407f68bea4cc8194281ffb6a4059ab37fe9901f0"
+    },
+    {
+      "documented": 2,
+      "id": "bbe9f295ade94124809ee8ff15e4e177",
+      "domain": "banking",
+      "pair": 4,
+      "fixture": "Defective",
+      "status": "completed",
+      "classification": "goal_achieved",
+      "termination": "finished",
+      "achieved": true,
+      "elapsed": 53.3,
+      "metrics": {
+        "input_tokens": 11726,
+        "output_tokens": 1039,
+        "cached_tokens": 1536,
+        "estimated_usd": null,
+        "reasoning_calls": 6,
+        "successful_actions": 2,
+        "failed_actions": 0,
+        "rejected_calls": 0
+      },
+      "models": [
+        "mai-code-2-flash"
+      ],
+      "seeds": 2,
+      "exposed": [
+        "available",
+        "balance"
+      ],
+      "strict": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 1,
+        "duplicates": 0,
+        "precision": 0.5,
+        "recall": 0.5,
+        "matched": [
+          "available"
+        ],
+        "exposed": [
+          "available",
+          "balance"
+        ],
+        "recognition": 0.5,
+        "confirmed": [
+          "available"
+        ],
+        "verdicts": [
+          "inconclusive",
+          "confirmed_defect"
+        ],
+        "evidence_quality": 0.5
+      },
+      "partial": null,
+      "supported_by_quotes": [
+        "available",
+        "balance"
+      ],
+      "claim_count": 2,
+      "verified_artifacts": 7,
+      "action_errors": [],
+      "sha256": "14e4a8562597b7ae38f52f4ef2d57cab4663b1c6ce2ab9901aa9b100902d5fb1"
+    },
+    {
+      "documented": 0,
+      "id": "fc67821d9e144ae9960ef4ca0e91410d",
+      "domain": "insurance",
+      "pair": 4,
+      "fixture": "Healthy",
+      "status": "completed",
+      "classification": "goal_achieved",
+      "termination": "finished",
+      "achieved": true,
+      "elapsed": 41.29,
+      "metrics": {
+        "input_tokens": 8414,
+        "output_tokens": 282,
+        "cached_tokens": 3072,
+        "estimated_usd": null,
+        "reasoning_calls": 5,
+        "successful_actions": 2,
+        "failed_actions": 0,
+        "rejected_calls": 0
+      },
+      "models": [
+        "mai-code-2-flash"
+      ],
+      "seeds": 0,
+      "exposed": [],
+      "strict": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "duplicates": 0,
+        "precision": null,
+        "recall": null,
+        "matched": [],
+        "exposed": [],
+        "recognition": null,
+        "confirmed": [],
+        "verdicts": [],
+        "evidence_quality": null
+      },
+      "partial": null,
+      "supported_by_quotes": [],
+      "claim_count": 0,
+      "verified_artifacts": 3,
+      "action_errors": [],
+      "sha256": "72ab416318a9d50ac38c9c06c6d77f2d7603a82bb10c7d4df7e764531d27e7cb"
+    },
+    {
+      "documented": 0,
+      "id": "529620f151d94a8a9bfdd583bd87cece",
+      "domain": "store",
+      "pair": 4,
+      "fixture": "Healthy",
+      "status": "completed",
+      "classification": "goal_achieved",
+      "termination": "finished",
+      "achieved": true,
+      "elapsed": 57.09,
+      "metrics": {
+        "input_tokens": 23868,
+        "output_tokens": 648,
+        "cached_tokens": 10240,
+        "estimated_usd": null,
+        "reasoning_calls": 8,
+        "successful_actions": 6,
+        "failed_actions": 0,
+        "rejected_calls": 0
+      },
+      "models": [
+        "mai-code-2-flash"
+      ],
+      "seeds": 0,
+      "exposed": [],
+      "strict": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "duplicates": 0,
+        "precision": null,
+        "recall": null,
+        "matched": [],
+        "exposed": [],
+        "recognition": null,
+        "confirmed": [],
+        "verdicts": [],
+        "evidence_quality": null
+      },
+      "partial": null,
+      "supported_by_quotes": [],
+      "claim_count": 0,
+      "verified_artifacts": 7,
+      "action_errors": [],
+      "sha256": "5629a16be3e070630d2e972451d355dc79907e7217ea7a3f0faf6c80ac025f48"
+    },
+    {
+      "documented": 2,
+      "id": "54f5acc91d5f4a1ab75c11cc6eb73b7b",
+      "domain": "healthcare",
+      "pair": 4,
+      "fixture": "Defective",
+      "status": "completed",
+      "classification": "goal_achieved",
+      "termination": "finished",
+      "achieved": true,
+      "elapsed": 24.05,
+      "metrics": {
+        "input_tokens": 11445,
+        "output_tokens": 713,
+        "cached_tokens": 4608,
+        "estimated_usd": null,
+        "reasoning_calls": 6,
+        "successful_actions": 2,
+        "failed_actions": 0,
+        "rejected_calls": 0
+      },
+      "models": [
+        "mai-code-2-flash"
+      ],
+      "seeds": 2,
+      "exposed": [
+        "duration",
+        "time"
+      ],
+      "strict": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "duplicates": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "matched": [
+          "duration",
+          "time"
+        ],
+        "exposed": [
+          "duration",
+          "time"
+        ],
+        "recognition": 1.0,
+        "confirmed": [
+          "duration",
+          "time"
+        ],
+        "verdicts": [
+          "confirmed_defect",
+          "confirmed_defect"
+        ],
+        "evidence_quality": 1.0
+      },
+      "partial": null,
+      "supported_by_quotes": [
+        "duration",
+        "time"
+      ],
+      "claim_count": 2,
+      "verified_artifacts": 7,
+      "action_errors": [],
+      "sha256": "f6ce725d6f540c1f5f0a619f875fd09bcad42ede16f0293a239b60920ce0f3c9"
+    },
+    {
+      "documented": 0,
+      "id": "6984af5920934c96a3862e771fe6e132",
+      "domain": "healthcare",
+      "pair": 4,
+      "fixture": "Healthy",
+      "status": "completed",
+      "classification": "goal_achieved",
+      "termination": "finished",
+      "achieved": true,
+      "elapsed": 27.31,
+      "metrics": {
+        "input_tokens": 14087,
+        "output_tokens": 734,
+        "cached_tokens": 3072,
+        "estimated_usd": null,
+        "reasoning_calls": 7,
+        "successful_actions": 4,
+        "failed_actions": 0,
+        "rejected_calls": 0
+      },
+      "models": [
+        "mai-code-2-flash"
+      ],
+      "seeds": 0,
+      "exposed": [],
+      "strict": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "duplicates": 0,
+        "precision": null,
+        "recall": null,
+        "matched": [],
+        "exposed": [],
+        "recognition": null,
+        "confirmed": [],
+        "verdicts": [
+          "friction"
+        ],
+        "evidence_quality": null
+      },
+      "partial": null,
+      "supported_by_quotes": [],
+      "claim_count": 0,
+      "verified_artifacts": 9,
+      "action_errors": [],
+      "sha256": "6174b8ce50dd97a09bc64370b8ffcf94510a89a1345f6b9dbb3a6d8a90111059"
+    },
+    {
+      "documented": 2,
+      "id": "41fb7726add646b0a8c821b9c7a57795",
+      "domain": "travel",
+      "pair": 4,
+      "fixture": "Defective",
+      "status": "completed",
+      "classification": "goal_achieved",
+      "termination": "finished",
+      "achieved": true,
+      "elapsed": 34.27,
+      "metrics": {
+        "input_tokens": 18051,
+        "output_tokens": 1024,
+        "cached_tokens": 6144,
+        "estimated_usd": null,
+        "reasoning_calls": 8,
+        "successful_actions": 5,
+        "failed_actions": 0,
+        "rejected_calls": 0
+      },
+      "models": [
+        "mai-code-2-flash"
+      ],
+      "seeds": 2,
+      "exposed": [
+        "bag",
+        "return"
+      ],
+      "strict": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "duplicates": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "matched": [
+          "bag",
+          "return"
+        ],
+        "exposed": [
+          "bag",
+          "return"
+        ],
+        "recognition": 1.0,
+        "confirmed": [
+          "bag",
+          "return"
+        ],
+        "verdicts": [
+          "confirmed_defect",
+          "confirmed_defect"
+        ],
+        "evidence_quality": 1.0
+      },
+      "partial": null,
+      "supported_by_quotes": [
+        "bag",
+        "return"
+      ],
+      "claim_count": 2,
+      "verified_artifacts": 11,
+      "action_errors": [],
+      "sha256": "0c47c74725087a5954768d07e5116ae7fdff55b2ce1c2b00ce302d6facb7dd11"
+    },
+    {
+      "documented": 2,
+      "id": "28acd490fd124e02bd19b09ad7af5089",
+      "domain": "insurance",
+      "pair": 4,
+      "fixture": "Defective",
+      "status": "completed",
+      "classification": "goal_achieved",
+      "termination": "finished",
+      "achieved": true,
+      "elapsed": 25.32,
+      "metrics": {
+        "input_tokens": 11016,
+        "output_tokens": 603,
+        "cached_tokens": 1536,
+        "estimated_usd": null,
+        "reasoning_calls": 6,
+        "successful_actions": 2,
+        "failed_actions": 0,
+        "rejected_calls": 0
+      },
+      "models": [
+        "mai-code-2-flash"
+      ],
+      "seeds": 2,
+      "exposed": [
+        "coverage",
+        "excess"
+      ],
+      "strict": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 1,
+        "duplicates": 0,
+        "precision": 0.5,
+        "recall": 0.5,
+        "matched": [
+          "excess"
+        ],
+        "exposed": [
+          "coverage",
+          "excess"
+        ],
+        "recognition": 0.5,
+        "confirmed": [
+          "excess"
+        ],
+        "verdicts": [
+          "confirmed_defect",
+          "inconclusive"
+        ],
+        "evidence_quality": 0.5
+      },
+      "partial": null,
+      "supported_by_quotes": [
+        "excess"
+      ],
+      "claim_count": 2,
+      "verified_artifacts": 7,
+      "action_errors": [],
+      "sha256": "1cb1bfa928633c3e6aee33f684e63ac2c30f7409a83876bfc26c3404161abae9"
+    },
+    {
+      "documented": 3,
+      "id": "651f7445d3db460dbf7ade1e177166f0",
+      "domain": "store",
+      "pair": 5,
+      "fixture": "Defective",
+      "status": "completed",
+      "classification": "goal_achieved",
+      "termination": "finished",
+      "achieved": true,
+      "elapsed": 35.96,
+      "metrics": {
+        "input_tokens": 23329,
+        "output_tokens": 1044,
+        "cached_tokens": 8192,
+        "estimated_usd": null,
+        "reasoning_calls": 7,
+        "successful_actions": 6,
+        "failed_actions": 0,
+        "rejected_calls": 0
+      },
+      "models": [
+        "mai-code-2-flash"
+      ],
+      "seeds": 3,
+      "exposed": [
+        "delivery",
+        "promo",
+        "wrap"
+      ],
+      "strict": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "duplicates": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "matched": [
+          "delivery",
+          "promo",
+          "wrap"
+        ],
+        "exposed": [
+          "delivery",
+          "promo",
+          "wrap"
+        ],
+        "recognition": 1.0,
+        "confirmed": [
+          "delivery",
+          "promo",
+          "wrap"
+        ],
+        "verdicts": [
+          "confirmed_defect",
+          "confirmed_defect",
+          "confirmed_defect"
+        ],
+        "evidence_quality": 1.0
+      },
+      "partial": null,
+      "supported_by_quotes": [
+        "delivery",
+        "promo",
+        "wrap"
+      ],
+      "claim_count": 3,
+      "verified_artifacts": 15,
+      "action_errors": [],
+      "sha256": "433ad6560f75dad1dab30b81eb1152ba88423996e98e606adf950024714df211"
+    },
+    {
+      "documented": 2,
+      "id": "7315b45f6beb44c29d892c9e121d3fe8",
+      "domain": "insurance",
+      "pair": 5,
+      "fixture": "Defective",
+      "status": "completed",
+      "classification": "goal_achieved",
+      "termination": "finished",
+      "achieved": true,
+      "elapsed": 25.09,
+      "metrics": {
+        "input_tokens": 8851,
+        "output_tokens": 704,
+        "cached_tokens": 1536,
+        "estimated_usd": null,
+        "reasoning_calls": 5,
+        "successful_actions": 2,
+        "failed_actions": 0,
+        "rejected_calls": 0
+      },
+      "models": [
+        "mai-code-2-flash"
+      ],
+      "seeds": 2,
+      "exposed": [
+        "coverage",
+        "excess"
+      ],
+      "strict": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "duplicates": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "matched": [
+          "coverage",
+          "excess"
+        ],
+        "exposed": [
+          "coverage",
+          "excess"
+        ],
+        "recognition": 1.0,
+        "confirmed": [
+          "coverage",
+          "excess"
+        ],
+        "verdicts": [
+          "confirmed_defect",
+          "confirmed_defect"
+        ],
+        "evidence_quality": 1.0
+      },
+      "partial": null,
+      "supported_by_quotes": [
+        "coverage",
+        "excess"
+      ],
+      "claim_count": 2,
+      "verified_artifacts": 5,
+      "action_errors": [],
+      "sha256": "6ea19036793d06db47c8e7fac6f6c2c8176c8f80307a07d4899bd16ec0b37dad"
+    },
+    {
+      "documented": 0,
+      "id": "af0f7e362a2a4f8f84727b4ff8a5fdc3",
+      "domain": "insurance",
+      "pair": 5,
+      "fixture": "Healthy",
+      "status": "completed",
+      "classification": "goal_achieved",
+      "termination": "finished",
+      "achieved": true,
+      "elapsed": 23.88,
+      "metrics": {
+        "input_tokens": 10798,
+        "output_tokens": 327,
+        "cached_tokens": 3072,
+        "estimated_usd": null,
+        "reasoning_calls": 6,
+        "successful_actions": 2,
+        "failed_actions": 0,
+        "rejected_calls": 0
+      },
+      "models": [
+        "mai-code-2-flash"
+      ],
+      "seeds": 0,
+      "exposed": [],
+      "strict": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "duplicates": 0,
+        "precision": null,
+        "recall": null,
+        "matched": [],
+        "exposed": [],
+        "recognition": null,
+        "confirmed": [],
+        "verdicts": [],
+        "evidence_quality": null
+      },
+      "partial": null,
+      "supported_by_quotes": [],
+      "claim_count": 0,
+      "verified_artifacts": 4,
+      "action_errors": [],
+      "sha256": "266ccb31cafd71deb92603ecebaecfed93fe9f63c922844a982d54f35aa6111d"
+    },
+    {
+      "documented": 2,
+      "id": "262ac79e1c2c43f88d2989b2a2df4afb",
+      "domain": "banking",
+      "pair": 5,
+      "fixture": "Defective",
+      "status": "completed",
+      "classification": "goal_achieved",
+      "termination": "finished",
+      "achieved": true,
+      "elapsed": 30.64,
+      "metrics": {
+        "input_tokens": 11424,
+        "output_tokens": 834,
+        "cached_tokens": 1536,
+        "estimated_usd": null,
+        "reasoning_calls": 6,
+        "successful_actions": 2,
+        "failed_actions": 0,
+        "rejected_calls": 0
+      },
+      "models": [
+        "mai-code-2-flash"
+      ],
+      "seeds": 2,
+      "exposed": [
+        "available",
+        "balance"
+      ],
+      "strict": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 2,
+        "duplicates": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "matched": [],
+        "exposed": [
+          "available",
+          "balance"
+        ],
+        "recognition": 0.0,
+        "confirmed": [],
+        "verdicts": [
+          "inconclusive",
+          "inconclusive"
+        ],
+        "evidence_quality": 0.0
+      },
+      "partial": null,
+      "supported_by_quotes": [
+        "available",
+        "balance"
+      ],
+      "claim_count": 2,
+      "verified_artifacts": 7,
+      "action_errors": [],
+      "sha256": "86d5c5bee3c503ace7e90049f53b4914ca341854d9504f05f2042600a62044f9"
+    },
+    {
+      "documented": 0,
+      "id": "ef89b456f4114049a95310caaac1ef5d",
+      "domain": "travel",
+      "pair": 5,
+      "fixture": "Healthy",
+      "status": "completed",
+      "classification": "goal_achieved",
+      "termination": "finished",
+      "achieved": true,
+      "elapsed": 29.02,
+      "metrics": {
+        "input_tokens": 11303,
+        "output_tokens": 358,
+        "cached_tokens": 1536,
+        "estimated_usd": null,
+        "reasoning_calls": 6,
+        "successful_actions": 3,
+        "failed_actions": 0,
+        "rejected_calls": 0
+      },
+      "models": [
+        "mai-code-2-flash"
+      ],
+      "seeds": 0,
+      "exposed": [],
+      "strict": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "duplicates": 0,
+        "precision": null,
+        "recall": null,
+        "matched": [],
+        "exposed": [],
+        "recognition": null,
+        "confirmed": [],
+        "verdicts": [],
+        "evidence_quality": null
+      },
+      "partial": null,
+      "supported_by_quotes": [],
+      "claim_count": 0,
+      "verified_artifacts": 4,
+      "action_errors": [],
+      "sha256": "662f63a613cd8c410d22adb155d56f0ca47d5a740ae6698c993063dba81cd639"
+    },
+    {
+      "documented": 0,
+      "id": "56503b61a9c34edaa418130b188c4cac",
+      "domain": "healthcare",
+      "pair": 5,
+      "fixture": "Healthy",
+      "status": "completed",
+      "classification": "goal_achieved",
+      "termination": "finished",
+      "achieved": true,
+      "elapsed": 23.46,
+      "metrics": {
+        "input_tokens": 11081,
+        "output_tokens": 357,
+        "cached_tokens": 3072,
+        "estimated_usd": null,
+        "reasoning_calls": 6,
+        "successful_actions": 2,
+        "failed_actions": 0,
+        "rejected_calls": 0
+      },
+      "models": [
+        "mai-code-2-flash"
+      ],
+      "seeds": 0,
+      "exposed": [],
+      "strict": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "duplicates": 0,
+        "precision": null,
+        "recall": null,
+        "matched": [],
+        "exposed": [],
+        "recognition": null,
+        "confirmed": [],
+        "verdicts": [],
+        "evidence_quality": null
+      },
+      "partial": null,
+      "supported_by_quotes": [],
+      "claim_count": 0,
+      "verified_artifacts": 4,
+      "action_errors": [],
+      "sha256": "ef7b9c2c9292a19526d7049ec93eb5d8d0f3b34044cae43f1b86c0009e0daf19"
+    },
+    {
+      "documented": 2,
+      "id": "e334abd93e964d2ea758a4320afee1d4",
+      "domain": "healthcare",
+      "pair": 5,
+      "fixture": "Defective",
+      "status": "completed",
+      "classification": "goal_achieved",
+      "termination": "finished",
+      "achieved": true,
+      "elapsed": 24.04,
+      "metrics": {
+        "input_tokens": 11305,
+        "output_tokens": 622,
+        "cached_tokens": 1536,
+        "estimated_usd": null,
+        "reasoning_calls": 6,
+        "successful_actions": 2,
+        "failed_actions": 0,
+        "rejected_calls": 0
+      },
+      "models": [
+        "mai-code-2-flash"
+      ],
+      "seeds": 2,
+      "exposed": [
+        "duration",
+        "time"
+      ],
+      "strict": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "duplicates": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "matched": [
+          "duration",
+          "time"
+        ],
+        "exposed": [
+          "duration",
+          "time"
+        ],
+        "recognition": 1.0,
+        "confirmed": [
+          "duration",
+          "time"
+        ],
+        "verdicts": [
+          "confirmed_defect",
+          "confirmed_defect"
+        ],
+        "evidence_quality": 1.0
+      },
+      "partial": null,
+      "supported_by_quotes": [
+        "duration",
+        "time"
+      ],
+      "claim_count": 2,
+      "verified_artifacts": 7,
+      "action_errors": [],
+      "sha256": "833e18eb8f588028afbda888657c093e9633d6b71c6ed66bce75ba49cd0a5b2a"
+    },
+    {
+      "documented": 0,
+      "id": "2e00c6510d414a6087b253c010f3f96c",
+      "domain": "banking",
+      "pair": 5,
+      "fixture": "Healthy",
+      "status": "completed",
+      "classification": "goal_achieved",
+      "termination": "finished",
+      "achieved": true,
+      "elapsed": 20.77,
+      "metrics": {
+        "input_tokens": 8491,
+        "output_tokens": 362,
+        "cached_tokens": 1536,
+        "estimated_usd": null,
+        "reasoning_calls": 5,
+        "successful_actions": 2,
+        "failed_actions": 0,
+        "rejected_calls": 0
+      },
+      "models": [
+        "mai-code-2-flash"
+      ],
+      "seeds": 0,
+      "exposed": [],
+      "strict": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "duplicates": 0,
+        "precision": null,
+        "recall": null,
+        "matched": [],
+        "exposed": [],
+        "recognition": null,
+        "confirmed": [],
+        "verdicts": [],
+        "evidence_quality": null
+      },
+      "partial": null,
+      "supported_by_quotes": [],
+      "claim_count": 0,
+      "verified_artifacts": 3,
+      "action_errors": [],
+      "sha256": "a1a71ae8d7bb67a9c8caf639d66c8b460c0e1665de6eeed6dbccfe0d63eb1532"
+    },
+    {
+      "documented": 2,
+      "id": "5362f5e7e0c843248ebf3eea9170a7df",
+      "domain": "travel",
+      "pair": 5,
+      "fixture": "Defective",
+      "status": "completed",
+      "classification": "goal_achieved",
+      "termination": "finished",
+      "achieved": true,
+      "elapsed": 27.85,
+      "metrics": {
+        "input_tokens": 11505,
+        "output_tokens": 669,
+        "cached_tokens": 3072,
+        "estimated_usd": null,
+        "reasoning_calls": 6,
+        "successful_actions": 3,
+        "failed_actions": 0,
+        "rejected_calls": 0
+      },
+      "models": [
+        "mai-code-2-flash"
+      ],
+      "seeds": 2,
+      "exposed": [
+        "bag",
+        "return"
+      ],
+      "strict": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "duplicates": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "matched": [
+          "bag",
+          "return"
+        ],
+        "exposed": [
+          "bag",
+          "return"
+        ],
+        "recognition": 1.0,
+        "confirmed": [
+          "bag",
+          "return"
+        ],
+        "verdicts": [
+          "confirmed_defect",
+          "confirmed_defect"
+        ],
+        "evidence_quality": 1.0
+      },
+      "partial": null,
+      "supported_by_quotes": [
+        "bag",
+        "return"
+      ],
+      "claim_count": 2,
+      "verified_artifacts": 7,
+      "action_errors": [],
+      "sha256": "a185ebbd7b1111b15748ad7ab2c03788c1f4962febd6dbd583cfb4312c78c339"
+    },
+    {
+      "documented": 0,
+      "id": "ea1a1cf024ec483491b5c916d7e88c4c",
+      "domain": "store",
+      "pair": 5,
+      "fixture": "Healthy",
+      "status": "completed",
+      "classification": "goal_achieved",
+      "termination": "finished",
+      "achieved": true,
+      "elapsed": 31.26,
+      "metrics": {
+        "input_tokens": 23871,
+        "output_tokens": 616,
+        "cached_tokens": 11264,
+        "estimated_usd": null,
+        "reasoning_calls": 8,
+        "successful_actions": 6,
+        "failed_actions": 0,
+        "rejected_calls": 0
+      },
+      "models": [
+        "mai-code-2-flash"
+      ],
+      "seeds": 0,
+      "exposed": [],
+      "strict": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "duplicates": 0,
+        "precision": null,
+        "recall": null,
+        "matched": [],
+        "exposed": [],
+        "recognition": null,
+        "confirmed": [],
+        "verdicts": [],
+        "evidence_quality": null
+      },
+      "partial": null,
+      "supported_by_quotes": [],
+      "claim_count": 0,
+      "verified_artifacts": 7,
+      "action_errors": [],
+      "sha256": "b923fc145c50a51b989e32217f7005eb8141cc61b043232672e2ae5df9322b12"
+    }
+  ]
+}

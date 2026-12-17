@@ -45,6 +45,23 @@ $('cancel').onclick=()=>{
  const active=latest.find(r=>['queued','running'].includes(r.status));
  if(active)launch('/batches/'+active.batch+'/cancel');
 };
+async function campaignSummary(){
+ const response=await fetch('/benchmark-summary');
+ if(!response.ok)return;
+ const report=await response.json();
+ if(!report)return;
+ const rows=[...Object.entries(report.domains),['Overall',report.totals]];
+ for(const [domain,m] of rows){
+    const row=$('matrix').insertRow();
+    for(const value of [domain,m.achieved+' / '+m.attempts,percent(m.interaction_success),
+      m.strict_hits+' / '+m.seed_opportunities,m.exposures,m.quote_supported+' / '+m.seed_opportunities,
+      m.healthy_with_claims+' / '+m.healthy_completed,m.average_tokens==null?'Unknown':Math.round(m.average_tokens).toLocaleString()]){
+      row.insertCell().textContent=value;
+    }
+ }
+ $('sample').textContent=report.provider+' / '+report.batch+' / '+report.totals.attempts+' attempts';
+ $('campaign').hidden=false;
+}
 async function init(){
  const response=await fetch('/session');
  if(!response.ok)throw Error();
@@ -54,6 +71,6 @@ async function init(){
     opt.disabled=!(opt.value==='both'?['openai','copilot']:[opt.value]).every(p=>account.providers.includes(p));
  }
  if($('mode').selectedOptions[0].disabled)$('mode').value='replay';
- await refresh();setInterval(refresh,2500);
+ await refresh();setInterval(refresh,2500);await campaignSummary();
 }
 init().catch(()=>{$('message').textContent='Session unavailable. Sign in again.'})

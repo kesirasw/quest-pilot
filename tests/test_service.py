@@ -49,7 +49,8 @@ def test_cancel_queued_and_running(tmp_path,monkeypatch):
     started = asyncio.Event()
     stopped = asyncio.Event()
 
-    async def fake(*args):
+    async def fake(*args,domain):
+        assert domain=='store'
         started.set()
         try:
             await asyncio.sleep(30)
@@ -87,6 +88,11 @@ def test_auth_scope_and_evidence(tmp_path,monkeypatch):
             async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app),
                                          base_url="http://localhost") as client:
                 assert (await client.get("/health/ready")).status_code==503
+                summary=store.root/"reports"/"alpha"
+                summary.mkdir(parents=True)
+                (summary/"latest.json").write_text('{"batch":"private"}')
+                assert (await client.get("/benchmark-summary",auth=auth["alice"])).json()["batch"]=="private"
+                assert (await client.get("/benchmark-summary",auth=auth["bob"])).json() is None
                 store.claim("test")
                 assert (await client.get("/health/ready")).status_code==200
                 for endpoint in ("/","/patrols","/session","/audit","/evidence/no/1"):

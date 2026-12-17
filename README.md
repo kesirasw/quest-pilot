@@ -30,3 +30,5 @@ Choose **Scripted check** to test the plumbing offline. Choose **Copilot SDK** t
 Run `.\.venv\Scripts\python.exe -m pytest -q` for offline tests. Check skips, especially Chromium and optional SDK tests.
 
 Use only isolated, authorised synthetic targets. Keep the dashboard bound to loopback. Customer traffic, real purchases, unattended recurring spend and public deployment are outside this pilot.
+
+See the [five-domain Copilot baseline](evals/2026-12-17-cross-domain.md) and [benchmark instructions](evals/README.md).

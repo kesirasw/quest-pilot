@@ -16,9 +16,17 @@
 <option value=both>Compare both · 4 runs</option><option value=replay>Scripted check · offline</option></select>
 <button id=cancel hidden>Cancel batch</button><button class=primary disabled id=start>Run benchmark</button></div></section>
 <div role=status id=message></div>
+<section class=box id="campaign" hidden>
+<div class=row><b>Latest live campaign</b><small id="sample"></small></div>
+<table><thead><tr><th>Domain</th><th>Goals achieved</th><th>Verified actions</th><th>Strict hits / seeds</th>
+<th>Exposed</th><th>Quote audit / seeds</th><th>Healthy runs with claims</th><th>Mean tokens</th></tr></thead>
+<tbody id="matrix"></tbody></table>
+<small>The original evaluator requires the displayed field label. The separate quote audit checks cited values and replay evidence.
+These CLI experiments are separate from dashboard dispatches.</small>
+</section>
 <section class=box><b>Run history</b>
-<table><thead><tr><th>Batch / Runtime</th><th>Application / variant</th><th>Status</th><th>Time</th><th>Tokens in / out</th><th>Hits</th><th>False positives</th><th>Precision</th><th>Recall</th></tr></thead><tbody id=rows></tbody></table>
-<div id=empty>No patrols yet. Choose the scripted check to verify the stores without a model.</div>
+<table><thead><tr><th>Batch / Runtime</th><th>Application / variant</th><th>Status</th><th>Time</th><th>Tokens in / out</th><th>Hits</th><th>Unmatched claims</th><th>Precision</th><th>Recall</th></tr></thead><tbody id=rows></tbody></table>
+<div id=empty>No patrols yet. Choose the scripted check to verify the fixtures without a model.</div>
 <small>Scores require a completed agent report. A dash means unavailable or inapplicable. Showing the latest 100 runs.</small></section>
 <div id=details></div>
 </main>

@@ -17,3 +17,6 @@ th{font-weight:500;font-size:13px;color:#566681}tr[data-id]{cursor:pointer}tr[da
 pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 system-ui;background:#f4f6fa;border-radius:8px;padding:14px}
 summary{cursor:pointer;color:#145c9c}li{padding:5px;overflow-wrap:anywhere}#empty{text-align:center;padding:30px}
 @media(max-width:760px){main{padding:12px}.grid{display:block}h1{font-size:28px}.box{padding:12px}}
+
+#matrix tr:last-child{font-weight:650;background:#edf8f6}
+#matrix td:first-child{text-transform:capitalize}

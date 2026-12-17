@@ -212,3 +212,12 @@ def screenshot(request: Request,run_id:str,number:int,replay:bool=False,user=Dep
                 store.log(db,user.tenant,user.name,"read_"+key,run_id)
             return FileResponse(path,media_type="image/png")
     raise HTTPException(404,"No captured screenshot")
+
+
+@app.get("/benchmark-summary")
+def benchmark_summary(request: Request,user=Depends(principal)):
+    root = request.app.state.store.root/"reports"/user.tenant
+    path = root/"latest.json"
+    if not path.is_file() or path.resolve()!=path:
+        return JSONResponse(None)
+    return FileResponse(path,media_type="application/json")
