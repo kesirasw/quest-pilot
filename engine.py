@@ -13,6 +13,7 @@ from artifacts import digest
 from browser_tools import BrowserTools, UNSAFE
 from contracts import TOOLS
 from policy import allowed
+from profiles import limits, profile_context, generic_local
 import guest
 
 evidence_root = ContextVar("evidence_root",default=Path("evidence"))
@@ -41,8 +42,9 @@ def totals(events, provider):
 class Engine:
     def __init__(self, page, origin, events, isolated, *, site=None):
         self.site = site
+        self.limits = limits(profile_context.get())
         self.page, self.origin, self.events = page, origin, events
-        self.controls = BrowserTools(page, generic=isolated or bool(site), permitted=guest.safe_control if site else None)
+        self.controls = BrowserTools(page, generic=isolated or bool(site) or generic_local(origin), permitted=guest.safe_control if site else None)
         self.isolated = isolated
         self.store = evidence_root.get() / uuid.uuid4().hex
         self.store.mkdir(parents=True)
@@ -79,7 +81,7 @@ class Engine:
             self.end("no_progress")
 
     async def capture(self, number):
-        if not self.isolated and not self.site:
+        if not self.isolated and not self.site and not generic_local(self.origin):
             return {"error": "Screenshots restricted to isolated synthetic pages"}
         path = self.store / f"{number}.png"
         await self.page.screenshot(path=str(path), full_page=not self.site, timeout=4000)
@@ -126,8 +128,8 @@ class Engine:
             if len(json.dumps(delta)) < len(view["text"]):
                 view.pop("text")
                 view["delta"] = delta
-        view["actions_remaining"] = max(0,LIMITS["actions"]-self.actions)
-        view["tools_remaining"] = max(0,LIMITS["tools"]-self.calls)
+        view["actions_remaining"] = max(0,self.limits["actions"]-self.actions)
+        view["tools_remaining"] = max(0,self.limits["tools"]-self.calls)
         return view
 
     async def perform(self, name, args):
@@ -160,7 +162,7 @@ class Engine:
         return None
 
     async def action(self, name, args):
-        if self.actions >= LIMITS["actions"]:
+        if self.actions >= self.limits["actions"]:
             self.end("action_budget")
             return {"error": "Action limit reached"}
         self.actions += 1
@@ -194,7 +196,7 @@ class Engine:
             self.states[-1]["step"] = len(self.steps)
         if changed:
             self.stalls = 0
-            if self.isolated or self.site:
+            if self.isolated or self.site or generic_local(self.origin):
                 await self.capture(len(self.states))
         else:
             self.stall()
@@ -209,7 +211,7 @@ class Engine:
             if self.result:
                 return {"error":"Patrol ended"}
             self.calls += 1
-            if self.calls > LIMITS["tools"]:
+            if self.calls > self.limits["tools"]:
                 self.end("call_budget")
                 return {"error":"Tool limit reached"}
             if name not in TOOLS:
@@ -222,7 +224,7 @@ class Engine:
             if name == "observe":
                 before = self.current
                 digest = await self.snapshot()
-                if self.isolated or self.site:
+                if self.isolated or self.site or generic_local(self.origin):
                     await self.capture(len(self.states))
                 if before and digest == self.states[-2]["state"]:
                     self.stall()

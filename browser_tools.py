@@ -21,7 +21,7 @@ def operation(meta):
     tag, kind = meta["tag"], meta["type"]
     if meta.get("disabled") or UNSAFE.search(meta.get("label", "")):
         return None
-    if tag == "input" and kind in {"text", "search", "number"}:
+    if tag == "textarea" or (tag == "input" and kind in {"text", "search", "number", "date", "month", "time"}):
         return "fill"
     if tag == "input" and kind in {"checkbox","radio"} and not meta.get("form"):
         return "click"
@@ -41,7 +41,7 @@ class BrowserTools:
         self.serial = 0
 
     async def observe(self):
-        selector = ("button,input,select,[role=button],[role=tab]" if self.generic else '[data-qp-safe="true"]')
+        selector = ("button,input,select,textarea,[role=button],[role=tab]" if self.generic else '[data-qp-safe="true"]')
         modal = self.page.locator("dialog:modal, [role=dialog][aria-modal=true]:visible")
         scope = modal.last if await modal.count() else self.page
         handles = await scope.locator(selector).element_handles()
@@ -84,7 +84,7 @@ class BrowserTools:
         if not self.generic or not original["label"]:
             return None
         candidates = []
-        for candidate in (await self.page.locator("input,select,button,[role=button]").element_handles())[:120]:
+        for candidate in (await self.page.locator("input,select,textarea,button,[role=button],[role=tab]").element_handles())[:120]:
             if await candidate.is_visible() and await candidate.evaluate(META) == original:
                 candidates.append(candidate)
         if len(candidates) == 1:

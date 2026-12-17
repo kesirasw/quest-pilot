@@ -14,6 +14,10 @@ async def openai_loop(engine, objective):
     tokens = 0
     async with AsyncOpenAI(timeout=45,max_retries=0) as client:
         while not engine.result:
+            budget = getattr(engine, "limits", LIMITS)["tokens"]
+            if tokens >= budget:
+                engine.end("token_budget")
+                break
             # Compact earlier turns into goal, action summary and latest observation.
             context = dict(goal=engine.goal, recent=recent[-4:], current=engine.view() if engine.current else None)
             reply = await client.chat.completions.create(
@@ -43,7 +47,7 @@ async def openai_loop(engine, objective):
                 "changed","label","error","operation","historical_text","captured"}}
             recent.append(dict(tool=f.name,result=json.dumps(summary)[:600]))
             recent = recent[-4:]
-            if tokens >= LIMITS["tokens"]:
+            if tokens >= budget:
                 engine.end("token_budget")
 
 

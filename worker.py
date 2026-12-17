@@ -13,6 +13,7 @@ from benchmark import evaluate, storefront
 from engine import totals, evidence_root, LIMITS
 from patrol import patrol
 from storage import Store
+from profiles import configured_profile, limits
 
 
 async def execute(run, variant):
@@ -23,7 +24,7 @@ async def execute(run, variant):
         result = await asyncio.wait_for(
             patrol(run["origin"],run["events"],run["provider"],fixture,domain=domain,
                    **({"compare":True} if run.get("compare") else {})),
-            timeout=LIMITS["seconds"]+90)
+            timeout=limits(configured_profile(run["origin"],fixture))["seconds"]+90)
         run["verified_artifacts"] = check_run(run,evidence_root.get().resolve())
         if run["provider"]!="replay":
             run["investigation"] = investigate(result,run["events"])

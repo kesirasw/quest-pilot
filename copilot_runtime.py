@@ -80,7 +80,7 @@ async def run_copilot(engine, objective):
                 input_tokens=d.input_tokens, output_tokens=d.output_tokens,
                 cached_tokens=getattr(d,"cache_read_tokens",None)))
             usage += (d.input_tokens or 0)+(d.output_tokens or 0)
-            if usage >= LIMITS["tokens"]:
+            if usage >= getattr(engine, "limits", LIMITS)["tokens"]:
                 engine.end("token_budget")
         elif kind == "tool.execution_start":
             name = e.data.tool_name

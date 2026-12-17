@@ -11,6 +11,7 @@ from benchmark import ORIGIN
 from engine import Engine, LIMITS, totals
 from policy import allowed, local_target
 from providers import run_agent
+from profiles import configured_profile, profile_context
 
 VIEWER = "https://viewer.test/index.html"
 
@@ -74,6 +75,14 @@ async def reproduce(browser, origin, fixture, original):
 
 
 async def patrol(origin, events, provider, fixture=None, *, domain='store', compare=False):
+    token = profile_context.set(configured_profile(origin, fixture))
+    try:
+        return await _patrol(origin, events, provider, fixture, domain=domain, compare=compare)
+    finally:
+        profile_context.reset(token)
+
+
+async def _patrol(origin, events, provider, fixture=None, *, domain='store', compare=False):
     isolated = fixture is not None or origin == VIEWER
     if fixture is not None and origin not in (ORIGIN,"https://store.test/"):
         raise ValueError("Invalid fixture origin")
@@ -107,11 +116,11 @@ async def patrol(origin, events, provider, fixture=None, *, domain='store', comp
                     return engine.current or await engine.invoke("observe",{})
                 return await replay(observe,act,events,domain)
             try:
-                await asyncio.wait_for(run_agent(provider,engine,objective),LIMITS["seconds"])
+                await asyncio.wait_for(run_agent(provider,engine,objective),engine.limits["seconds"])
             except asyncio.TimeoutError:
                 engine.end("timeout")
             result = engine.result
-            result.update(provider=provider, tool_calls=engine.calls, metrics=totals(events,provider),
+            result.update(profile=profile_context.get(), limits=dict(engine.limits), provider=provider, tool_calls=engine.calls, metrics=totals(events,provider),
                           evidence_path=engine.store.as_posix())
             if fixture is not None and result.get("findings"):
                 try:
