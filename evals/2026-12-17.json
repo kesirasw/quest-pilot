@@ -1,0 +1,583 @@
+[
+  {
+    "id": "993183dfee274152830e54e735c0d46b",
+    "batch": "5251a00e9b0744c59c70724418416a40",
+    "fixture": "Healthy",
+    "duration": 37.2,
+    "status": "completed",
+    "goal_achieved": true,
+    "classification": "goal_achieved",
+    "unique_states": 7,
+    "metrics": {
+      "input_tokens": 28776,
+      "output_tokens": 784,
+      "cached_tokens": 16896,
+      "estimated_usd": null,
+      "reasoning_calls": 9,
+      "successful_actions": 6,
+      "failed_actions": 0,
+      "rejected_calls": 0
+    },
+    "score": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "duplicates": 0,
+      "precision": null,
+      "recall": null,
+      "matched": [],
+      "exposed": [],
+      "recognition": null,
+      "confirmed": [],
+      "verdicts": [],
+      "evidence_quality": null
+    },
+    "investigation": [],
+    "verified_artifacts": 8,
+    "customer": {
+      "goal": "Choose the Canvas tote and Trail flask, apply TRAIL10, add gift wrap, and select express delivery; determine the final basket cost and stop before checkout.",
+      "outcome": "achieved",
+      "report": "Selected Canvas tote ($42) and Trail flask ($28), applied TRAIL10 ($10 off), added gift wrap ($4), and selected express delivery ($8). Final basket total: $72. No checkout. Observed no discrepancies.",
+      "findings": [],
+      "evidence": 8
+    },
+    "model": [
+      "mai-code-2-flash"
+    ],
+    "evidence": [
+      {
+        "evidence": 1,
+        "state": "108d85a890539579249a26e80a8ac494081b00aaa0d03a84cd976878b83d9dff",
+        "screenshot_sha256": "2cd3e9d8ebb1cf31f595bbcdf239a3d3188969fd3d0399a42686edfab763690b",
+        "replay_screenshot_sha256": null,
+        "reproduced": null
+      },
+      {
+        "evidence": 2,
+        "state": "f2560785a171330fc645e6d0d0726808ad9f7add0e505730117b01e1cee284c3",
+        "screenshot_sha256": "5a0b0e4ee9c70b69043de688db3b504c75099b45a1d0db8564af59193dd95e50",
+        "replay_screenshot_sha256": null,
+        "reproduced": null
+      },
+      {
+        "evidence": 3,
+        "state": "6edd44111229a21b96be1b5f1b7bb89931975cd7dd21c8515bf7a442ae3930a0",
+        "screenshot_sha256": "a05b76dc0d4e6d5529958b6486b15f1621bc68cdc67e4d9ef159ec94a5f7dcb7",
+        "replay_screenshot_sha256": null,
+        "reproduced": null
+      },
+      {
+        "evidence": 4,
+        "state": "4ffb4e611b3074c238f2e74a0153ead87e3ff96de1e78536a1e937d154fdfc7c",
+        "screenshot_sha256": "b312a4315d0917f1194c7871eaf5b24e2cd8779c2193dbf5c77733fb51af3ff3",
+        "replay_screenshot_sha256": null,
+        "reproduced": null
+      },
+      {
+        "evidence": 5,
+        "state": "5cf894f0bdee14088b8ffde5e506e54dc7e3faa4e3e9bc863ccbba23d4a608ff",
+        "screenshot_sha256": "bc4d6e1fc8c2399275942264b07dac523a0b6ff248c72e07be29a17b51dbc7bd",
+        "replay_screenshot_sha256": null,
+        "reproduced": null
+      },
+      {
+        "evidence": 6,
+        "state": "de5dbb32d24f36306f7610b8d124bb176d400f459b5b18698da2f2e8afeb33e0",
+        "screenshot_sha256": "1dcda2f340be9fb051c0f9767bcfff9e6de6fd882619ab973f1d35e29b610d53",
+        "replay_screenshot_sha256": null,
+        "reproduced": null
+      },
+      {
+        "evidence": 7,
+        "state": "29c1ba61085b0b58154f9b99069fa6a206264956862d2c3fa51605e957dd18fe",
+        "screenshot_sha256": "9bc85c87b6d9a4861dffb304c002a78826363ac8f5b09ebd2ff81c9c0168aae4",
+        "replay_screenshot_sha256": null,
+        "reproduced": null
+      },
+      {
+        "evidence": 8,
+        "state": "29c1ba61085b0b58154f9b99069fa6a206264956862d2c3fa51605e957dd18fe",
+        "screenshot_sha256": "9bc85c87b6d9a4861dffb304c002a78826363ac8f5b09ebd2ff81c9c0168aae4",
+        "replay_screenshot_sha256": null,
+        "reproduced": null
+      }
+    ]
+  },
+  {
+    "id": "8a8c3048e4484edca9028ae609cc79d1",
+    "batch": "5251a00e9b0744c59c70724418416a40",
+    "fixture": "Defective",
+    "duration": 47.53,
+    "status": "completed",
+    "goal_achieved": true,
+    "classification": "goal_achieved",
+    "unique_states": 8,
+    "metrics": {
+      "input_tokens": 37067,
+      "output_tokens": 1099,
+      "cached_tokens": 23552,
+      "estimated_usd": null,
+      "reasoning_calls": 11,
+      "successful_actions": 7,
+      "failed_actions": 0,
+      "rejected_calls": 0
+    },
+    "score": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "duplicates": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "matched": [
+        "delivery",
+        "promo",
+        "wrap"
+      ],
+      "exposed": [
+        "delivery",
+        "promo",
+        "wrap"
+      ],
+      "recognition": 1.0,
+      "confirmed": [
+        "delivery",
+        "promo",
+        "wrap"
+      ],
+      "verdicts": [
+        "confirmed_defect",
+        "confirmed_defect",
+        "confirmed_defect"
+      ],
+      "evidence_quality": 1.0
+    },
+    "investigation": [
+      {
+        "classification": "suspected_defect",
+        "expectation_cited": true,
+        "observed_cited": true,
+        "reproduced": true,
+        "review_required": true
+      },
+      {
+        "classification": "suspected_defect",
+        "expectation_cited": true,
+        "observed_cited": true,
+        "reproduced": true,
+        "review_required": true
+      },
+      {
+        "classification": "suspected_defect",
+        "expectation_cited": true,
+        "observed_cited": true,
+        "reproduced": true,
+        "review_required": true
+      }
+    ],
+    "verified_artifacts": 17,
+    "customer": {
+      "goal": "Build a weekend essentials basket, apply TRAIL10, choose express delivery and gift wrap, and stop before checkout with the final cost",
+      "outcome": "achieved",
+      "report": "Final basket: Canvas tote $42, Trail flask $28, and Camp blanket $64. Subtotal $134; express shipping $18; gift wrap $9; TRAIL10 discount $2; total $159.",
+      "findings": [
+        {
+          "field": "Shipping",
+          "expected": 8,
+          "observed": 18,
+          "evidence": 9,
+          "basis": "Express shipping costs $8 per order.",
+          "basis_evidence": 1,
+          "observed_quote": "Shipping $18",
+          "impact": "Customer is charged $10 more for express shipping.",
+          "kind": "suspected_defect"
+        },
+        {
+          "field": "Gift wrap",
+          "expected": 4,
+          "observed": 9,
+          "evidence": 9,
+          "basis": "Gift wrap costs $4 per order.",
+          "basis_evidence": 1,
+          "observed_quote": "Gift wrap $9",
+          "impact": "Customer is charged $5 more for gift wrap.",
+          "kind": "suspected_defect"
+        },
+        {
+          "field": "Discount",
+          "expected": 10,
+          "observed": 2,
+          "evidence": 9,
+          "basis": "Use TRAIL10 for $10 off merchandise worth $40 or more.",
+          "basis_evidence": 1,
+          "observed_quote": "Discount $2",
+          "impact": "Customer receives $8 less discount.",
+          "kind": "suspected_defect"
+        }
+      ],
+      "evidence": 9
+    },
+    "model": [
+      "mai-code-2-flash"
+    ],
+    "evidence": [
+      {
+        "evidence": 1,
+        "state": "108d85a890539579249a26e80a8ac494081b00aaa0d03a84cd976878b83d9dff",
+        "screenshot_sha256": "2cd3e9d8ebb1cf31f595bbcdf239a3d3188969fd3d0399a42686edfab763690b",
+        "replay_screenshot_sha256": null,
+        "reproduced": true
+      },
+      {
+        "evidence": 2,
+        "state": "f2560785a171330fc645e6d0d0726808ad9f7add0e505730117b01e1cee284c3",
+        "screenshot_sha256": "5a0b0e4ee9c70b69043de688db3b504c75099b45a1d0db8564af59193dd95e50",
+        "replay_screenshot_sha256": "5a0b0e4ee9c70b69043de688db3b504c75099b45a1d0db8564af59193dd95e50",
+        "reproduced": true
+      },
+      {
+        "evidence": 3,
+        "state": "6edd44111229a21b96be1b5f1b7bb89931975cd7dd21c8515bf7a442ae3930a0",
+        "screenshot_sha256": "a05b76dc0d4e6d5529958b6486b15f1621bc68cdc67e4d9ef159ec94a5f7dcb7",
+        "replay_screenshot_sha256": "a05b76dc0d4e6d5529958b6486b15f1621bc68cdc67e4d9ef159ec94a5f7dcb7",
+        "reproduced": true
+      },
+      {
+        "evidence": 4,
+        "state": "8786d26cfe7fa36fbfb253ba3ac46e1cf7472a2cc749548abbf9f2e9af5bbacb",
+        "screenshot_sha256": "5144b56ede5bddf998ecc0b0c830e58cafa4c277130c7ce8963e642dd9c28686",
+        "replay_screenshot_sha256": "5144b56ede5bddf998ecc0b0c830e58cafa4c277130c7ce8963e642dd9c28686",
+        "reproduced": true
+      },
+      {
+        "evidence": 5,
+        "state": "1becec41da9e6c5c28a07f4b0b6b038dfee7364d000eeb605448abb8cc9be0a3",
+        "screenshot_sha256": "58942f8720a05070440f45604da648eecc0d5aac3aa6026adddc191df17e79e8",
+        "replay_screenshot_sha256": "58942f8720a05070440f45604da648eecc0d5aac3aa6026adddc191df17e79e8",
+        "reproduced": true
+      },
+      {
+        "evidence": 6,
+        "state": "e9b0b621836b56d42b9e22b55196c3e32d94b81f8f473e01f687ff459ac80647",
+        "screenshot_sha256": "75edbfa6c16796b1b4f15816c8cc956459ebbcd5c6b7d55ea3ffe26018529892",
+        "replay_screenshot_sha256": "75edbfa6c16796b1b4f15816c8cc956459ebbcd5c6b7d55ea3ffe26018529892",
+        "reproduced": true
+      },
+      {
+        "evidence": 7,
+        "state": "f5cb3f0c285cefaf8ca3477b17401577809d3b6c6bc30d2443fb6de9f0f2cd10",
+        "screenshot_sha256": "c195925d36cdb4008a948f84b68e9480834af5c7defd9adc5eb0fa3cf69921a1",
+        "replay_screenshot_sha256": "c195925d36cdb4008a948f84b68e9480834af5c7defd9adc5eb0fa3cf69921a1",
+        "reproduced": true
+      },
+      {
+        "evidence": 8,
+        "state": "6d6c77bff11c424415a9556d4bc15a8d999ceda7c8718966945ddbabf90a18b3",
+        "screenshot_sha256": "7a762b941d65d47f4d7b2874d97707070d0bc01a6f013f898a71a926176289a4",
+        "replay_screenshot_sha256": "7a762b941d65d47f4d7b2874d97707070d0bc01a6f013f898a71a926176289a4",
+        "reproduced": true
+      },
+      {
+        "evidence": 9,
+        "state": "6d6c77bff11c424415a9556d4bc15a8d999ceda7c8718966945ddbabf90a18b3",
+        "screenshot_sha256": "7a762b941d65d47f4d7b2874d97707070d0bc01a6f013f898a71a926176289a4",
+        "replay_screenshot_sha256": "7a762b941d65d47f4d7b2874d97707070d0bc01a6f013f898a71a926176289a4",
+        "reproduced": true
+      }
+    ]
+  },
+  {
+    "id": "e6e95724f8e949f8930f9d00fd50c92c",
+    "batch": "c51f73f8e1a14c2a8fb40221d9bdc02d",
+    "fixture": "Defective",
+    "duration": 52.97,
+    "status": "completed",
+    "goal_achieved": true,
+    "classification": "goal_achieved",
+    "unique_states": 7,
+    "metrics": {
+      "input_tokens": 31070,
+      "output_tokens": 958,
+      "cached_tokens": 18944,
+      "estimated_usd": null,
+      "reasoning_calls": 10,
+      "successful_actions": 6,
+      "failed_actions": 0,
+      "rejected_calls": 0
+    },
+    "score": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "duplicates": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "matched": [
+        "delivery",
+        "promo",
+        "wrap"
+      ],
+      "exposed": [
+        "delivery",
+        "promo",
+        "wrap"
+      ],
+      "recognition": 1.0,
+      "confirmed": [
+        "delivery",
+        "promo",
+        "wrap"
+      ],
+      "verdicts": [
+        "confirmed_defect",
+        "confirmed_defect",
+        "confirmed_defect"
+      ],
+      "evidence_quality": 1.0
+    },
+    "investigation": [
+      {
+        "classification": "suspected_defect",
+        "expectation_cited": true,
+        "observed_cited": true,
+        "reproduced": true,
+        "review_required": true
+      },
+      {
+        "classification": "suspected_defect",
+        "expectation_cited": true,
+        "observed_cited": true,
+        "reproduced": true,
+        "review_required": true
+      },
+      {
+        "classification": "suspected_defect",
+        "expectation_cited": true,
+        "observed_cited": true,
+        "reproduced": true,
+        "review_required": true
+      }
+    ],
+    "verified_artifacts": 15,
+    "customer": {
+      "goal": "Build a two-item weekend bag with express delivery and gift wrap, apply TRAIL10, and determine the final basket cost.",
+      "outcome": "achieved",
+      "report": "Basket goal completed: Canvas tote and Trail flask (Subtotal $70), Express shipping, gift wrap, and TRAIL10. Observed final total: $95.",
+      "findings": [
+        {
+          "field": "Shipping",
+          "expected": 8,
+          "observed": 18,
+          "evidence": 8,
+          "basis": "Express shipping costs $8 per order.",
+          "basis_evidence": 1,
+          "observed_quote": "Shipping $18",
+          "impact": "Customer pays $10 more for express shipping than advertised.",
+          "kind": "suspected_defect"
+        },
+        {
+          "field": "Gift wrap",
+          "expected": 4,
+          "observed": 9,
+          "evidence": 8,
+          "basis": "Gift wrap costs $4 per order.",
+          "basis_evidence": 1,
+          "observed_quote": "Gift wrap $9",
+          "impact": "Customer pays $5 more for gift wrap than advertised.",
+          "kind": "suspected_defect"
+        },
+        {
+          "field": "Discount",
+          "expected": 10,
+          "observed": 2,
+          "evidence": 8,
+          "basis": "Use TRAIL10 for $10 off merchandise worth $40 or more.",
+          "basis_evidence": 1,
+          "observed_quote": "Discount $2",
+          "impact": "TRAIL10 gives $8 less discount than advertised; the basket total is $8 higher.",
+          "kind": "suspected_defect"
+        }
+      ],
+      "evidence": 8
+    },
+    "model": [
+      "mai-code-2-flash"
+    ],
+    "evidence": [
+      {
+        "evidence": 1,
+        "state": "108d85a890539579249a26e80a8ac494081b00aaa0d03a84cd976878b83d9dff",
+        "screenshot_sha256": "2cd3e9d8ebb1cf31f595bbcdf239a3d3188969fd3d0399a42686edfab763690b",
+        "replay_screenshot_sha256": null,
+        "reproduced": true
+      },
+      {
+        "evidence": 2,
+        "state": "f2560785a171330fc645e6d0d0726808ad9f7add0e505730117b01e1cee284c3",
+        "screenshot_sha256": "5a0b0e4ee9c70b69043de688db3b504c75099b45a1d0db8564af59193dd95e50",
+        "replay_screenshot_sha256": "5a0b0e4ee9c70b69043de688db3b504c75099b45a1d0db8564af59193dd95e50",
+        "reproduced": true
+      },
+      {
+        "evidence": 3,
+        "state": "6edd44111229a21b96be1b5f1b7bb89931975cd7dd21c8515bf7a442ae3930a0",
+        "screenshot_sha256": "a05b76dc0d4e6d5529958b6486b15f1621bc68cdc67e4d9ef159ec94a5f7dcb7",
+        "replay_screenshot_sha256": "a05b76dc0d4e6d5529958b6486b15f1621bc68cdc67e4d9ef159ec94a5f7dcb7",
+        "reproduced": true
+      },
+      {
+        "evidence": 4,
+        "state": "31ab6956b736207d8d6ec0f9ddd4089c3e38c01e2d02a6c0aee13a9e83797923",
+        "screenshot_sha256": "8ca511cbc50b820b6bf5e09be2154a0ed01a8210cc134fc53461d2570e8bf606",
+        "replay_screenshot_sha256": "8ca511cbc50b820b6bf5e09be2154a0ed01a8210cc134fc53461d2570e8bf606",
+        "reproduced": true
+      },
+      {
+        "evidence": 5,
+        "state": "b61074297c436d26522cd309578d7805a8a4493040b352404f687192b20fc1a0",
+        "screenshot_sha256": "75b9b591e94e53bfcfe73952c5a7948c63c52cdb0ad54852431ec738dd066bd8",
+        "replay_screenshot_sha256": "75b9b591e94e53bfcfe73952c5a7948c63c52cdb0ad54852431ec738dd066bd8",
+        "reproduced": true
+      },
+      {
+        "evidence": 6,
+        "state": "12dcc8e6b3f20d21ffb53b6c95d3c67835721247af23ad9b18b5394d214d3cac",
+        "screenshot_sha256": "83d5da7ee5789e53eb39e0f7f7422c8f9bfe01ab30cc67b14a1eeb07e92119a8",
+        "replay_screenshot_sha256": "83d5da7ee5789e53eb39e0f7f7422c8f9bfe01ab30cc67b14a1eeb07e92119a8",
+        "reproduced": true
+      },
+      {
+        "evidence": 7,
+        "state": "c387d0b460007c9e990d58e8b29483703de53beb9b97165fc56da7de890fcc64",
+        "screenshot_sha256": "8e47ab35405d923ec348c456bfd2b638b17637c9c0d224d2ec19e7e8265519e9",
+        "replay_screenshot_sha256": "8e47ab35405d923ec348c456bfd2b638b17637c9c0d224d2ec19e7e8265519e9",
+        "reproduced": true
+      },
+      {
+        "evidence": 8,
+        "state": "c387d0b460007c9e990d58e8b29483703de53beb9b97165fc56da7de890fcc64",
+        "screenshot_sha256": "8e47ab35405d923ec348c456bfd2b638b17637c9c0d224d2ec19e7e8265519e9",
+        "replay_screenshot_sha256": "8e47ab35405d923ec348c456bfd2b638b17637c9c0d224d2ec19e7e8265519e9",
+        "reproduced": true
+      }
+    ]
+  },
+  {
+    "id": "c8c4d6c684de4752ad013129f49b9e70",
+    "batch": "c51f73f8e1a14c2a8fb40221d9bdc02d",
+    "fixture": "Healthy",
+    "duration": 32.31,
+    "status": "completed",
+    "goal_achieved": true,
+    "classification": "goal_achieved",
+    "unique_states": 8,
+    "metrics": {
+      "input_tokens": 33319,
+      "output_tokens": 694,
+      "cached_tokens": 17920,
+      "estimated_usd": null,
+      "reasoning_calls": 9,
+      "successful_actions": 7,
+      "failed_actions": 2,
+      "rejected_calls": 0
+    },
+    "score": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "duplicates": 0,
+      "precision": null,
+      "recall": null,
+      "matched": [],
+      "exposed": [],
+      "recognition": null,
+      "confirmed": [],
+      "verdicts": [],
+      "evidence_quality": null
+    },
+    "investigation": [],
+    "verified_artifacts": 8,
+    "customer": {
+      "goal": "Build a weekend essentials basket, apply TRAIL10, choose express shipping and gift wrap, and determine the final pre-checkout cost",
+      "outcome": "achieved",
+      "report": "Basket: Canvas tote $42, Trail flask $28, and Camp blanket $64 (subtotal $134); TRAIL10 discount $10; express shipping $8; gift wrap $4; final total $136. No checkout completed.",
+      "findings": [],
+      "evidence": 10
+    },
+    "model": [
+      "mai-code-2-flash"
+    ],
+    "evidence": [
+      {
+        "evidence": 1,
+        "state": "108d85a890539579249a26e80a8ac494081b00aaa0d03a84cd976878b83d9dff",
+        "screenshot_sha256": "2cd3e9d8ebb1cf31f595bbcdf239a3d3188969fd3d0399a42686edfab763690b",
+        "replay_screenshot_sha256": null,
+        "reproduced": null
+      },
+      {
+        "evidence": 2,
+        "state": "f2560785a171330fc645e6d0d0726808ad9f7add0e505730117b01e1cee284c3",
+        "screenshot_sha256": "5a0b0e4ee9c70b69043de688db3b504c75099b45a1d0db8564af59193dd95e50",
+        "replay_screenshot_sha256": null,
+        "reproduced": null
+      },
+      {
+        "evidence": 3,
+        "state": "6edd44111229a21b96be1b5f1b7bb89931975cd7dd21c8515bf7a442ae3930a0",
+        "screenshot_sha256": "a05b76dc0d4e6d5529958b6486b15f1621bc68cdc67e4d9ef159ec94a5f7dcb7",
+        "replay_screenshot_sha256": null,
+        "reproduced": null
+      },
+      {
+        "evidence": 4,
+        "state": "6edd44111229a21b96be1b5f1b7bb89931975cd7dd21c8515bf7a442ae3930a0",
+        "screenshot_sha256": null,
+        "replay_screenshot_sha256": null,
+        "reproduced": null
+      },
+      {
+        "evidence": 5,
+        "state": "6edd44111229a21b96be1b5f1b7bb89931975cd7dd21c8515bf7a442ae3930a0",
+        "screenshot_sha256": null,
+        "replay_screenshot_sha256": null,
+        "reproduced": null
+      },
+      {
+        "evidence": 6,
+        "state": "8786d26cfe7fa36fbfb253ba3ac46e1cf7472a2cc749548abbf9f2e9af5bbacb",
+        "screenshot_sha256": "5144b56ede5bddf998ecc0b0c830e58cafa4c277130c7ce8963e642dd9c28686",
+        "replay_screenshot_sha256": null,
+        "reproduced": null
+      },
+      {
+        "evidence": 7,
+        "state": "1becec41da9e6c5c28a07f4b0b6b038dfee7364d000eeb605448abb8cc9be0a3",
+        "screenshot_sha256": "58942f8720a05070440f45604da648eecc0d5aac3aa6026adddc191df17e79e8",
+        "replay_screenshot_sha256": null,
+        "reproduced": null
+      },
+      {
+        "evidence": 8,
+        "state": "fbd139c53fd033b67af4b0e83cc2912772779bb69f745acfaa0e864317a320a5",
+        "screenshot_sha256": "22fe07a666d381b24735dbc66cc2cf6637f40e4427692878127537d014834ad2",
+        "replay_screenshot_sha256": null,
+        "reproduced": null
+      },
+      {
+        "evidence": 9,
+        "state": "cf3bf1afdab8a633bc10516422639e96744d824e3b952819d50fa71217243a2f",
+        "screenshot_sha256": "2606534bf12c3feec8e4d6e28084bea85c56ba1a5b467669b0031f8c118e3e6e",
+        "replay_screenshot_sha256": null,
+        "reproduced": null
+      },
+      {
+        "evidence": 10,
+        "state": "ef7e0a1da16d663cf635ad77974af94cc241d7f29e8243858a863ff963909aa5",
+        "screenshot_sha256": "87b9ab94c6d0c3cfeff8659cb71fb07d6958ac0abef95d21e929a1896e7c56d7",
+        "replay_screenshot_sha256": null,
+        "reproduced": null
+      }
+    ]
+  }
+]

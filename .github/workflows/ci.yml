@@ -2,17 +2,36 @@ name: QuestPilot CI
 on:
   pull_request:
   push:
-    branches: [feat/autonomous-patrol]
+    branches: [main, feat/autonomous-patrol, feat/copilot-sdk]
 permissions:
   contents: read
 jobs:
   tests:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
-      - run: pip install -r requirements.txt
-      - run: python -m compileall -q app.py patrol.py harness.py browser_tools.py policy.py
+          python-version: '3.12'
+      - run: pip install -r requirements-copilot.txt
+      - run: pip check
+      - run: python -m playwright install --with-deps chromium
       - run: python -m pytest -q
+  containers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: |
+          python3 access.py ci staging operator --key-file .questpilot/operator.key
+          chmod 644 .questpilot/users.json
+          docker compose config --quiet
+          docker compose up --build --wait --wait-timeout 120
+          python3 smoke.py ci .questpilot/operator.key
+      - if: always()
+        run: docker compose down

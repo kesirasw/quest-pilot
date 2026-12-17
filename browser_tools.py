@@ -1,53 +1,108 @@
-"""Experimental controls for trusted synthetic fixtures only."""
-import secrets
+"""Semantic control discovery and deterministic execution on synthetic pages."""
+import re
 
-class BrowserTools:
-    def __init__(self,page):
-        self.page=page
-        self.refs={}
-    async def observe(self):
-        self.refs={}
-        result=[]
-        # Explicit fixture opt-in prevents arbitrary buttons or submission.
-        for el in await self.page.locator('[data-qp-safe="true"]:visible').element_handles():
-            if len(result)>=40:
-                break
-            meta=await el.evaluate("""e=>({tag:e.tagName.toLowerCase(),type:e.type||'',label:(e.getAttribute('aria-label')||e.innerText||e.placeholder||'').slice(0,120),options:e.tagName==='SELECT'?Array.from(e.options).slice(0,30).map(o=>({value:o.value.slice(0,120),label:o.text.slice(0,120)})):[]})""")
-            op=operation(meta)
-            if not op:
-                continue
-            ref=secrets.token_hex(8)
-            self.refs[ref]=(el,op)
-            result.append(dict(meta,ref=ref,operation=op))
-        return result
-    async def act(self,d):
-        entry=self.refs.get(d.get("ref"))
-        self.refs={}
-        if not entry or entry[1]!=d.get("operation"):
-            return {"error":"invalid or stale control reference"}
-        el,op=entry
-        try:
-            if not await el.evaluate("(e)=>e.isConnected && e.dataset.qpSafe==='true' && !e.disabled"):
-                return {"error":"control changed"}
-            value=d.get("value","")
-            if len(value)>120:
-                return {"error":"value too long"}
-            if op=="fill":
-                await el.fill(value,timeout=3000)
-            elif op=="select":
-                await el.select_option(value=value,timeout=3000)
-            else:
-                await el.click(timeout=3000)
-            return {"operation":op,"url":self.page.url}
-        except Exception as exc:
-            return {"error":type(exc).__name__}
+META = r"""e => {
+ const tag=e.tagName.toLowerCase(), type=e.type||'';
+ const byId=(e.getAttribute('aria-labelledby')||'').split(/\s+/)
+    .map(id=>document.getElementById(id)?.innerText).filter(Boolean).join(' ');
+ const label=(byId||e.getAttribute('aria-label')||e.labels?.[0]?.innerText||
+    e.innerText||e.placeholder||e.title||'').trim().slice(0,120);
+ return {tag,type,label,role:e.getAttribute('role')||'',form:!!e.form,
+    disabled:!!e.disabled||!!e.readOnly||e.matches('[aria-disabled=true]'),
+    options:tag==='select'?Array.from(e.options).slice(0,30)
+      .map(o=>({value:o.value.slice(0,120),label:o.text.slice(0,120)})):[]}
+}"""
+UNSAFE = re.compile(r"\b(pay|purchase|order now|place order|checkout|subscribe|delete|send|submit|upload|select file|sign up|buy now|confirm booking)\b", re.I)
+
 
 def operation(meta):
-    tag,t=meta["tag"],meta["type"]
-    if tag=="input" and t in {"text","search","number"}:
+    tag, kind = meta["tag"], meta["type"]
+    if meta.get("disabled") or UNSAFE.search(meta.get("label", "")):
+        return None
+    if tag == "input" and kind in {"text", "search", "number"}:
         return "fill"
-    if tag=="select":
+    if tag == "select":
         return "select"
-    if tag=="button" and t=="button":
+    if tag == "button" and (kind == "button" or (kind == "submit" and meta.get("form") is False)):
         return "click"
-    return None
+    if tag in {"div", "span"} and meta.get("role") in {"button","tab"}:
+        return "click"
+
+
+class BrowserTools:
+    def __init__(self, page, generic=False):
+        self.page, self.generic = page, generic
+        self.refs = {}
+        self.serial = 0
+
+    async def observe(self):
+        selector = ("button,input,select,[role=button],[role=tab]" if self.generic else '[data-qp-safe="true"]')
+        handles = await self.page.locator(selector).element_handles()
+        current, result = {}, []
+        for el in handles[:120]:
+            if len(result) == 40:
+                break
+            if not await el.is_visible() or not await el.is_enabled():
+                continue
+            m = await el.evaluate(META)
+            op = operation(m)
+            if not op or not m["label"]:
+                continue
+            self.serial += 1
+            ref = str(self.serial)
+            current[ref] = (el, m)
+            item = dict(ref=ref, operation=op, label=m["label"])
+            if m["options"]:
+                item["options"] = m["options"]
+            if self.generic and op in {"fill", "select"}:
+                item["value"] = (await el.input_value())[:120]
+            result.append(item)
+        self.refs = current
+        return result
+
+    async def resolve(self, ref, op):
+        entry = self.refs.get(ref)
+        if not entry or operation(entry[1]) != op:
+            return None
+        el, original = entry
+        if await el.evaluate("e=>e.isConnected"):
+            if await el.evaluate(META) != original:
+                return None
+            if not self.generic and not await el.evaluate("e=>e.dataset.qpSafe==='true'"):
+                return None
+            return el, original
+        # Recover only an exact unique semantic match on the same document.
+        if not self.generic or not original["label"]:
+            return None
+        candidates = []
+        for candidate in (await self.page.locator("input,select,button,[role=button]").element_handles())[:120]:
+            if await candidate.is_visible() and await candidate.evaluate(META) == original:
+                candidates.append(candidate)
+        if len(candidates) == 1:
+            return candidates[0], original
+
+    async def act(self, d):
+        op = d["operation"]
+        try:
+            matched = await self.resolve(d["ref"], op)
+            if not matched:
+                return {"error": "Stale or incompatible ref. Use the refreshed controls."}
+            el, m = matched
+            value = d.get("value", "")
+            if len(value) > 120:
+                return {"error": "Use at most 120 characters"}
+            if op == "fill":
+                await el.fill(value, timeout=2500)
+            elif op == "select":
+                if not any(x["value"] == value for x in m["options"]):
+                    return {"error": "Choose an exact displayed option value"}
+                await el.select_option(value=value, timeout=2500)
+            else:
+                await el.click(timeout=2500)
+            if op in {"fill", "select"} and await el.input_value(timeout=1500) != value:
+                return {"error": "Value did not persist. Inspect refreshed controls."}
+            return dict(operation=op, label=m["label"], url=self.page.url)
+        except Exception as exc:
+            return {"error": type(exc).__name__ + ". Inspect current controls before retrying."}
+        finally:
+            self.refs = {}
