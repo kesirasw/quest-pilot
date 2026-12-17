@@ -1,0 +1,43 @@
+<!doctype html><meta charset=utf-8><title>Fieldwork Supply</title>
+<style>
+body{max-width:880px;margin:6vh auto;padding:20px;background:#f7f5ed;color:#133c33;font:17px system-ui}
+h1{font:48px Georgia}article,aside{background:white;padding:22px;border-radius:14px;margin:12px 0}
+section{display:flex;gap:16px;flex-wrap:wrap}article{flex:1}button,input,select{font:inherit;padding:10px;border:1px solid;border-radius:6px}
+button{background:#174738;color:white;cursor:pointer}button:disabled{opacity:.45}strong{display:block;margin:12px 0}
+</style>
+<header>FIELDWORK / SUPPLY &nbsp; &bull; &nbsp; Australian dollars</header>
+<h1>Weekend essentials</h1>
+<p>Standard shipping is free. Express shipping costs $8 per order. Gift wrap costs $4 per order.
+Use TRAIL10 for $10 off merchandise worth $40 or more.</p>
+<label>Search products <input type=search id=query></label>
+<section id=products></section>
+<aside><h2>Your bag</h2><div id=bag></div>
+<label>Delivery <select id=delivery><option>Standard</option><option>Express</option></select></label>
+<button type=button id=wrap>Add gift wrap</button>
+<p><label>Promo code <input id=code></label> <button type=button id=apply>Apply code</button></p>
+<div aria-live=polite id=summary></div></aside>
+<script>
+const items=[['Canvas tote',42],['Trail flask',28],['Camp blanket',64]],qty=[0,0,0];
+let wrapped=false,promo=false;
+function render(){
+ products.innerHTML='';bag.innerHTML='';
+ let subtotal=0;
+ items.forEach(([name,price],i)=>{
+   if(name.toLowerCase().includes(query.value.trim().toLowerCase()))
+     products.innerHTML+='<article>'+name+'<strong>$'+price+'</strong><button type=button onclick="change('+i+',1)">Add '+name+'</button></article>';
+   if(qty[i])bag.innerHTML+='<p>'+name+' × '+qty[i]+' <button type=button onclick="change('+i+',-1)">Remove one '+name+'</button></p>';
+   subtotal+=price*qty[i];
+ });
+ if(!products.children.length)products.textContent='No matching products';
+ wrap.disabled=apply.disabled=delivery.disabled=!subtotal;
+ wrap.textContent=wrapped?'Remove gift wrap':'Add gift wrap';
+ const shipping=delivery.value==='Express'?@delivery@:0,gift=wrapped?@wrap@:0,discount=promo&&subtotal>=40?@promo@:0;
+ summary.innerText=subtotal?['Subtotal $'+subtotal,'Shipping $'+shipping,'Gift wrap $'+gift,'Discount $'+discount,
+ 'Total $'+(subtotal+shipping+gift-discount),promo?(discount?'TRAIL10 applied':'Spend $40 to use TRAIL10'):code.value?'Code not applied':''].join('\n'):'Your bag is empty';
+}
+function change(i,n){qty[i]=Math.max(0,qty[i]+n);render()}
+query.oninput=delivery.onchange=render;
+wrap.onclick=()=>{wrapped=!wrapped;render()};
+apply.onclick=()=>{promo=code.value.trim().toUpperCase()==='TRAIL10';render()};
+render();
+</script>

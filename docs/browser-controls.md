@@ -1,2 +1,12 @@
-# Experimental browser controls
-Trusted synthetic fixtures can opt in individual controls using data-qp-safe=true. This is a temporary safety boundary for development, not a customer onboarding requirement or a production security boundary. The model selects controls dynamically, using single-observation references. No submit, password or file controls are exposed. Same-origin GET network policy remains in force; real applications requiring POST are not supported. Fixture opt-in is not proof of safety; never use on untrusted sites. No action batching or visual intelligence yet. CI runs offline unit tests; live model and browser integration still need validation.
+# Browser controls
+
+Generic discovery runs in the intercepted benchmark and local Trace Viewer.
+It uses visible native controls, ARIA labels, labelled-by text, roles, associated
+labels, placeholders and titles. Text and options are bounded. The shared tool
+contract is defined in contracts.py. Unsupported controls, hidden or disabled
+inputs, file fields, passwords, form submissions and high-risk button labels are
+excluded. Each call checks the current reference and operation before dispatch.
+
+External patrols require a configured trusted synthetic loopback origin. Existing
+opt-in controls remain required there. Neither label filters nor route interception
+provide safe isolation for arbitrary sites. See [ADR 001](adr-001-patrol-engine.md).

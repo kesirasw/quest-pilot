@@ -1,0 +1,18 @@
+services:
+  api:
+    environment:
+      QP_PROVIDERS: copilot
+  worker:
+    build:
+      target: copilot
+    network_mode: bridge
+    volumes:
+      - runtime-cache:/opt/qp-cache
+    environment:
+      QP_COPILOT_TOKEN_FILE: /run/secrets/copilot
+    secrets: [copilot]
+secrets:
+  copilot:
+    file: ./.questpilot/copilot.key
+volumes:
+  runtime-cache:

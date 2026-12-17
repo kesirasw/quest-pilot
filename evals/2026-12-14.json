@@ -1,0 +1,527 @@
+[
+  {
+    "id": "5683832b925f46598b05f406a267a389",
+    "batch": "batch-097322699a",
+    "fixture": "Defective",
+    "duration": 46.91,
+    "status": "incomplete",
+    "goal_achieved": false,
+    "classification": "inconclusive",
+    "unique_states": 6,
+    "metrics": {
+      "input_tokens": 26152,
+      "output_tokens": 1056,
+      "cached_tokens": 12288,
+      "estimated_usd": null,
+      "reasoning_calls": 8,
+      "successful_actions": 5,
+      "failed_actions": 1,
+      "rejected_calls": 0
+    },
+    "provider": "copilot",
+    "models": [
+      "mai-code-2-flash"
+    ],
+    "input_series": [
+      1173,
+      1472,
+      2757,
+      3221,
+      3623,
+      4044,
+      4740,
+      5122
+    ],
+    "actions": [
+      {
+        "action": "click",
+        "label": "Add Canvas tote",
+        "changed": true,
+        "after": 2
+      },
+      {
+        "action": "click",
+        "label": "Add Trail flask",
+        "changed": true,
+        "after": 3
+      },
+      {
+        "action": "click",
+        "label": null,
+        "changed": false,
+        "after": 4
+      },
+      {
+        "action": "click",
+        "label": "Add Camp blanket",
+        "changed": true,
+        "after": 5
+      },
+      {
+        "action": "fill",
+        "label": "Promo code",
+        "changed": true,
+        "after": 6
+      },
+      {
+        "action": "click",
+        "label": "Apply code",
+        "changed": true,
+        "after": 7
+      }
+    ],
+    "customer": {
+      "goal": "Build a weekend essentials basket with the tote, flask, blanket, TRAIL10, standard shipping, and no gift wrap; stop before checkout.",
+      "outcome": "partial",
+      "report": "Final basket: Canvas tote $42, Trail flask $28, Camp blanket $64; subtotal $134. TRAIL10 discount $2. Standard shipping $0 and no gift wrap $0. Total $132 AUD. Express shipping would add $8 and gift wrap would add $4; neither was selected.",
+      "findings": [
+        {
+          "field": "Discount",
+          "expected": 10,
+          "observed": 2,
+          "evidence": 8,
+          "basis": "The page advertises TRAIL10 as $10 off merchandise of $40 or more, but the basket displays a $2 discount.",
+          "impact": "The customer is charged $8 more than the advertised promotion would imply.",
+          "kind": "suspected_defect"
+        }
+      ],
+      "evidence": 8
+    },
+    "score": null,
+    "partial_evidence": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 2,
+      "duplicates": 0,
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "matched": [
+        "promo"
+      ],
+      "exposed": [
+        "promo"
+      ],
+      "recognition": 1.0,
+      "confirmed": [],
+      "verdicts": [
+        "suspected_defect"
+      ],
+      "evidence_quality": 1.0
+    },
+    "offline_recheck": {
+      "matched": 8,
+      "total": 8
+    }
+  },
+  {
+    "id": "e10199e4fb9b4510ab31f47c8b4220ff",
+    "batch": "batch-097322699a",
+    "fixture": "Defective",
+    "duration": 43.37,
+    "status": "incomplete",
+    "goal_achieved": false,
+    "classification": "inconclusive",
+    "unique_states": 7,
+    "metrics": {
+      "input_tokens": 30763,
+      "output_tokens": 1098,
+      "cached_tokens": 13824,
+      "estimated_usd": null,
+      "reasoning_calls": 10,
+      "successful_actions": 6,
+      "failed_actions": 0,
+      "rejected_calls": 0
+    },
+    "provider": "copilot",
+    "models": [
+      "mai-code-2-flash"
+    ],
+    "input_series": [
+      1173,
+      1461,
+      1991,
+      2399,
+      2801,
+      3193,
+      3729,
+      4182,
+      4707,
+      5127
+    ],
+    "actions": [
+      {
+        "action": "click",
+        "label": "Add Canvas tote",
+        "changed": true,
+        "after": 2
+      },
+      {
+        "action": "click",
+        "label": "Add Trail flask",
+        "changed": true,
+        "after": 3
+      },
+      {
+        "action": "fill",
+        "label": "Promo code",
+        "changed": true,
+        "after": 4
+      },
+      {
+        "action": "click",
+        "label": "Apply code",
+        "changed": true,
+        "after": 5
+      },
+      {
+        "action": "click",
+        "label": "Add gift wrap",
+        "changed": true,
+        "after": 6
+      },
+      {
+        "action": "select",
+        "label": "Delivery \nStandard\nExpress",
+        "changed": true,
+        "after": 7
+      }
+    ],
+    "customer": {
+      "goal": "Build a weekend tote-and-flask basket, apply TRAIL10, add gift wrap and express delivery, and stop before checkout.",
+      "outcome": "partial",
+      "report": "Final basket: Canvas tote $42 + Trail flask $28 = $70 merchandise; $18 express shipping; $9 gift wrap; $2 discount; total $95 AUD. TRAIL10 is marked applied. Basket stopped before checkout.",
+      "findings": [
+        {
+          "field": "Shipping",
+          "expected": 8,
+          "observed": 18,
+          "evidence": 7,
+          "basis": "The page states express shipping costs $8 per order; the basket shows $18.",
+          "impact": "Customer pays $10 more than advertised for express delivery.",
+          "kind": "suspected_defect"
+        },
+        {
+          "field": "Gift wrap",
+          "expected": 4,
+          "observed": 9,
+          "evidence": 6,
+          "basis": "The page states gift wrap costs $4 per order; the basket shows $9 after it is added.",
+          "impact": "Customer pays $5 more than advertised for gift wrap.",
+          "kind": "suspected_defect"
+        },
+        {
+          "field": "Discount",
+          "expected": 10,
+          "observed": 2,
+          "evidence": 5,
+          "basis": "TRAIL10 is advertised as $10 off merchandise worth $40 or more; the basket shows a $2 discount.",
+          "impact": "Customer receives $8 less discount than advertised.",
+          "kind": "suspected_defect"
+        }
+      ],
+      "evidence": 8
+    },
+    "score": null,
+    "partial_evidence": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "duplicates": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "matched": [
+        "delivery",
+        "promo",
+        "wrap"
+      ],
+      "exposed": [
+        "delivery",
+        "promo",
+        "wrap"
+      ],
+      "recognition": 1.0,
+      "confirmed": [
+        "delivery",
+        "promo",
+        "wrap"
+      ],
+      "verdicts": [
+        "confirmed_defect",
+        "confirmed_defect",
+        "confirmed_defect"
+      ],
+      "evidence_quality": 1.0
+    },
+    "offline_recheck": {
+      "matched": 8,
+      "total": 8
+    }
+  },
+  {
+    "id": "d93f02267d164f3e957bdf4c192e8b1e",
+    "batch": "batch-097322699a",
+    "fixture": "Healthy",
+    "duration": 39.31,
+    "status": "completed",
+    "goal_achieved": true,
+    "classification": "goal_achieved",
+    "unique_states": 5,
+    "metrics": {
+      "input_tokens": 20618,
+      "output_tokens": 684,
+      "cached_tokens": 7680,
+      "estimated_usd": null,
+      "reasoning_calls": 8,
+      "successful_actions": 4,
+      "failed_actions": 0,
+      "rejected_calls": 0
+    },
+    "provider": "copilot",
+    "models": [
+      "mai-code-2-flash"
+    ],
+    "input_series": [
+      1173,
+      1471,
+      1960,
+      2364,
+      2751,
+      3137,
+      3781,
+      3981
+    ],
+    "actions": [
+      {
+        "action": "click",
+        "label": "Add Canvas tote",
+        "changed": true,
+        "after": 2
+      },
+      {
+        "action": "click",
+        "label": "Add Trail flask",
+        "changed": true,
+        "after": 3
+      },
+      {
+        "action": "fill",
+        "label": "Promo code",
+        "changed": true,
+        "after": 4
+      },
+      {
+        "action": "click",
+        "label": "Apply code",
+        "changed": true,
+        "after": 5
+      }
+    ],
+    "customer": {
+      "goal": "Basket goal: Canvas tote + Trail flask with TRAIL10, standard free shipping, no gift wrap; final cost $60 AUD.",
+      "outcome": "achieved",
+      "report": "Final basket observed at $60 AUD: $70 subtotal, $10 discount, $0 shipping, $0 gift wrap.",
+      "findings": [],
+      "evidence": 6
+    },
+    "score": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "duplicates": 0,
+      "precision": null,
+      "recall": null,
+      "matched": [],
+      "exposed": [],
+      "recognition": null,
+      "confirmed": [],
+      "verdicts": [],
+      "evidence_quality": null
+    },
+    "partial_evidence": null,
+    "offline_recheck": {
+      "matched": 6,
+      "total": 6
+    }
+  },
+  {
+    "id": "5f78b0a7ba994a06bf340964d4faa3a1",
+    "batch": "batch-097322699a",
+    "fixture": "Healthy",
+    "duration": 23.17,
+    "status": "completed",
+    "goal_achieved": true,
+    "classification": "goal_achieved",
+    "unique_states": 5,
+    "metrics": {
+      "input_tokens": 20143,
+      "output_tokens": 478,
+      "cached_tokens": 10752,
+      "estimated_usd": null,
+      "reasoning_calls": 8,
+      "successful_actions": 4,
+      "failed_actions": 0,
+      "rejected_calls": 0
+    },
+    "provider": "copilot",
+    "models": [
+      "mai-code-2-flash"
+    ],
+    "input_series": [
+      1173,
+      1457,
+      1925,
+      2322,
+      2731,
+      3123,
+      3626,
+      3786
+    ],
+    "actions": [
+      {
+        "action": "click",
+        "label": "Add Canvas tote",
+        "changed": true,
+        "after": 2
+      },
+      {
+        "action": "click",
+        "label": "Add Trail flask",
+        "changed": true,
+        "after": 3
+      },
+      {
+        "action": "fill",
+        "label": "Promo code",
+        "changed": true,
+        "after": 4
+      },
+      {
+        "action": "click",
+        "label": "Apply code",
+        "changed": true,
+        "after": 5
+      }
+    ],
+    "customer": {
+      "goal": "Build a two-item weekend bag with standard delivery, gift wrap omitted, and TRAIL10 applied; stop before checkout.",
+      "outcome": "achieved",
+      "report": "Basket: Canvas tote $42 and Trail flask $28. Subtotal $70, shipping $0 (Standard), gift wrap $0, TRAIL10 discount $10, final total $60.",
+      "findings": [],
+      "evidence": 6
+    },
+    "score": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "duplicates": 0,
+      "precision": null,
+      "recall": null,
+      "matched": [],
+      "exposed": [],
+      "recognition": null,
+      "confirmed": [],
+      "verdicts": [],
+      "evidence_quality": null
+    },
+    "partial_evidence": null,
+    "offline_recheck": {
+      "matched": 6,
+      "total": 6
+    }
+  },
+  {
+    "id": "3d4f97067fd740f187cf1759039f03a0",
+    "batch": "batch-3ba69837c7",
+    "fixture": null,
+    "duration": 32.89,
+    "status": "completed",
+    "goal_achieved": true,
+    "classification": "goal_achieved",
+    "unique_states": 4,
+    "metrics": {
+      "input_tokens": 20134,
+      "output_tokens": 654,
+      "cached_tokens": 10752,
+      "estimated_usd": null,
+      "reasoning_calls": 6,
+      "successful_actions": 3,
+      "failed_actions": 1,
+      "rejected_calls": 0
+    },
+    "provider": "copilot",
+    "models": [
+      "mai-code-2-flash"
+    ],
+    "input_series": [
+      1151,
+      1858,
+      3293,
+      4037,
+      4724,
+      5071
+    ],
+    "actions": [
+      {
+        "action": "click",
+        "label": "Action",
+        "changed": false,
+        "after": 2
+      },
+      {
+        "action": "click",
+        "label": "Locator",
+        "changed": true,
+        "after": 3
+      },
+      {
+        "action": "click",
+        "label": "Source",
+        "changed": true,
+        "after": 4
+      },
+      {
+        "action": "click",
+        "label": "Attachments",
+        "changed": true,
+        "after": 5
+      }
+    ],
+    "customer": {
+      "goal": "Explore the trace viewer and verify that a recorded click can be inspected",
+      "outcome": "achieved",
+      "report": "The Playwright trace viewer opened successfully. I reviewed the recorded `get_by_text(\"History\")` click in its Action/Locator view, switched to Source and found trace-related Python source entries, and checked Attachments, which correctly reported \u201cNo attachments.\u201d",
+      "findings": [
+        {
+          "field": "trace_click_visibility",
+          "expected": "The selected History click and its locator should be inspectable",
+          "observed": "Visible as a 105 ms click with locator `get_by_text(\"History\")`",
+          "evidence": 1,
+          "basis": "Initial trace detail view",
+          "impact": "Customers can identify the exact action and timing",
+          "kind": "suspected_defect"
+        },
+        {
+          "field": "source_view",
+          "expected": "Source information may be available for a trace",
+          "observed": "Trace source entries appeared, including viewer.py and patrol.py",
+          "evidence": 4,
+          "basis": "Source tab content",
+          "impact": "Supports tracing execution context",
+          "kind": "suspected_defect"
+        },
+        {
+          "field": "attachments_view",
+          "expected": "Attachments are shown if present",
+          "observed": "No attachments",
+          "evidence": 5,
+          "basis": "Attachments tab displayed \u201cNo attachments\u201d",
+          "impact": "No attachment artifacts were available in this trace",
+          "kind": "suspected_defect"
+        }
+      ],
+      "evidence": 5
+    },
+    "score": null,
+    "partial_evidence": null
+  }
+]

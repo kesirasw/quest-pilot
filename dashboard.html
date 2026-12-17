@@ -1,1 +1,40 @@
-<!doctype html><html><head><meta charset="utf-8"><title>QuestPilot</title><style>body{background:#101827;color:#e2e8f0;font:16px system-ui;max-width:1000px;margin:40px auto;padding:20px}button{background:#2dd4bf;border:0;padding:12px;border-radius:6px}article{background:#1e293b;padding:18px;margin:12px 0;border-radius:8px}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style></head><body><h1>QuestPilot | Patrol Control Centre</h1><p>Local development preview · unconfirmed observations</p><button id="start">Dispatch patrol</button><p id="message"></p><section id="runs"></section><script>const out=document.getElementById('runs');async function refresh(){const r=await fetch('/patrols');if(!r.ok)return;const data=await r.json();out.replaceChildren();for(const run of data.reverse()){const a=document.createElement('article');const h=document.createElement('h3');h.textContent=run.origin+' — '+run.status;const p=document.createElement('pre');p.textContent=JSON.stringify(run,null,2);a.append(h,p);out.append(a)}}document.getElementById('start').onclick=async()=>{const r=await fetch('/patrols',{method:'POST'});document.getElementById('message').textContent=r.ok?'Patrol queued':await r.text();refresh()};refresh();setInterval(refresh,2000);</script></body></html>
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QuestPilot · Patrol lab</title>
+<link rel="stylesheet" href="/assets/dashboard.css">
+<header><nav><b>QuestPilot</b><span id="identity"></span><a href="/patrols" download="patrols.json">Export run data ↓</a></nav></header>
+<main>
+<div class=row><h1>Patrol lab</h1><button disabled id=external>Dispatch external patrol</button></div>
+<section class="box row" id="guestPanel" hidden>
+<label>Guest application <select id="guestSite"></select></label>
+<a id="guestLink" target="_blank" rel="noopener"></a>
+<label>Journey <select id="journey"><option value="browse">Explore</option><option value="compare">Compare two prices</option></select></label>
+<button disabled id="guestStart">Start Copilot guest patrol</button>
+<small>Public browsing only. No accounts or transactions.</small>
+</section>
+<p class=muted>Compare customer journeys across blinded pairs of synthetic applications.</p>
+<section class="box row">
+<div><select id="domain" aria-label="Benchmark application">
+<option value="store">Shopping</option><option value="banking">Banking</option>
+<option value="travel">Travel</option><option value="healthcare">Appointments</option>
+<option value="insurance">Insurance</option></select><br><small>12 browser actions · 5 minutes per run · Live runs use provider credits</small></div>
+<div class=row><select aria-label="Runtime" id=mode>
+<option value=copilot>Copilot SDK · 2 runs</option><option value=openai>OpenAI · 2 runs</option>
+<option value=both>Compare both · 4 runs</option><option value=replay>Scripted check · offline</option></select>
+<button id=cancel hidden>Cancel batch</button><button class=primary disabled id=start>Run benchmark</button></div></section>
+<div role=status id=message></div>
+<section class=box id="campaign" hidden>
+<div class=row><b>Latest live campaign</b><small id="sample"></small></div>
+<table><thead><tr><th>Domain</th><th>Goals achieved</th><th>Verified actions</th><th>Strict hits / seeds</th>
+<th>Exposed</th><th>Quote audit / seeds</th><th>Healthy runs with claims</th><th>Mean tokens</th></tr></thead>
+<tbody id="matrix"></tbody></table>
+<small>The original evaluator requires the displayed field label. The separate quote audit checks cited values and replay evidence.
+These CLI experiments are separate from dashboard dispatches.</small>
+</section>
+<section class=box><b>Run history</b>
+<table><thead><tr><th>Batch / Runtime</th><th>Application / variant</th><th>Status</th><th>Time</th><th>Tokens in / out</th><th>Hits</th><th>Unmatched claims</th><th>Precision</th><th>Recall</th></tr></thead><tbody id=rows></tbody></table>
+<div id=empty>No patrols yet. Choose the scripted check to verify the fixtures without a model.</div>
+<small>Scores require a completed agent report. A dash means unavailable or inapplicable. Showing the latest 100 runs.</small></section>
+<div id=details></div>
+</main>
+<script src="/assets/dashboard.js"></script></html>

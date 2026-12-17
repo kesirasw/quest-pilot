@@ -1,5 +1,6 @@
 """Bounded-context single-agent loop. No application-specific journey."""
 import json
+from contracts import Finding
 from dataclasses import dataclass, field
 
 @dataclass
@@ -36,10 +37,11 @@ async def run_loop(decide, observe, act, events, max_calls=40, token_budget=1000
         state.input_tokens+=usage[0]
         state.output_tokens+=usage[1]
         d=validate(d)
+        events.append(dict(action="decision", goal=d.get("goal",state.goal)[:500],
+                           input_tokens=usage[0],output_tokens=usage[1]))
         if d["action"]=="finish":
             state.update(d,"finished")
-            return {"termination":"finished","goal":state.goal,"report":d.get("report",""),"usage":vars(state),"classification":"unconfirmed"}
+            return {"termination":"finished","goal":state.goal,"report":d.get("report",""),"findings":[Finding.model_validate(f).model_dump() for f in d.get("findings",[])],"usage":vars(state),"classification":"unconfirmed"}
         result=await act(d)
         state.update(d,result)
-        events.append({"action":d["action"],"result":str(result)[:500],"calls":state.calls,"input_tokens":state.input_tokens,"output_tokens":state.output_tokens})
     return {"termination":"call_budget","goal":state.goal,"usage":vars(state)}

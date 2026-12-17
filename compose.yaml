@@ -1,0 +1,48 @@
+name: questpilot
+x-pilot: &pilot
+  init: true
+  read_only: true
+  user: "10001:10001"
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  tmpfs:
+    - /tmp:rw,nosuid,nodev,size=512m,mode=1777
+  volumes:
+    - state:/var/lib/questpilot
+  restart: unless-stopped
+  stop_grace_period: 30s
+  logging:
+    driver: json-file
+    options:
+      max-size: "10m"
+      max-file: "3"
+
+services:
+  api:
+    <<: *pilot
+    build:
+      context: .
+      target: api
+    ports:
+      - "127.0.0.1:8017:8000"
+    secrets: [identities]
+    pids_limit: 100
+    mem_limit: 512m
+    cpus: 1
+    environment:
+      QP_DAILY_RUN_LIMIT: ${QP_DAILY_RUN_LIMIT:-20}
+  worker:
+    <<: *pilot
+    build:
+      context: .
+      target: offline
+    network_mode: none
+    shm_size: 512m
+    pids_limit: 256
+    mem_limit: 2g
+    cpus: 2
+volumes:
+  state:
+secrets:
+  identities:
+    file: ./.questpilot/users.json

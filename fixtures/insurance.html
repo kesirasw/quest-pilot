@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Fern | Cover estimator</title>
+<style>body{font:18px system-ui;color:#352245;margin:5vh auto;max-width:750px}section{border-top:3px solid #352245;padding:24px;background:#fbf7ff}button{color:white;background:#563486;font:inherit;border:0;border-radius:6px;padding:12px}label{display:block;margin:20px 0}</style>
+<h1>Fern home cover</h1>
+<section><h2>Build an estimate</h2>
+<p>Standard cover includes a $500 excess. The annual base premium is $240.</p>
+<p>When selected, Bicycle cover is Included up to $1000 for $20 per year.</p>
+<label><input type="checkbox" id="bike"> Bicycle cover</label>
+<button type="button" id="quote">Review estimate</button>
+<article id="estimate" aria-live="polite"></article></section>
+<script>
+bike.onchange=()=>estimate.replaceChildren();
+quote.onclick=()=>estimate.innerText=['Your estimate','Excess $@excess@',
+  ...(bike.checked?['Bicycle cover @coverage@']:[]),'Annual premium $'+(240+(bike.checked?20:0))].join('\n');
+</script></html>

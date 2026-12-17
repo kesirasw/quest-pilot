@@ -3,3 +3,11 @@ __pycache__/
 .pytest_cache/
 *.db
 evidence/
+
+.questpilot/
+.env.*
+*.db-shm
+*.db-wal
+*.key
+.venv/
+.questpilot.sandbox/
