@@ -42,5 +42,6 @@ def investigate(result,events):
         ):
             category="inconclusive"
         reports.append(dict(classification=category, expectation_cited=cited, observed_cited=seen,
-                            reproduced=reproduced, review_required=True))
+                            reproduced=reproduced, semantic_validation="not_established",
+                            review_required=True))
     return reports

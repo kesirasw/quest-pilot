@@ -39,3 +39,30 @@ def test_new_controls():
     assert operation(dict(tag="input",type="date",label="Travel date")) == "fill"
     assert operation(dict(tag="input",type="password",label="Password")) is None
     assert operation(dict(tag="button",type="submit",form=True,label="Continue")) is None
+
+def test_generic_local_browser(tmp_path,monkeypatch):
+    import asyncio
+    from pathlib import Path
+    from playwright.async_api import async_playwright
+    monkeypatch.chdir(tmp_path)
+    origin = "http://127.0.0.1:3000"
+    monkeypatch.setenv("QP_ALLOWED_ORIGIN",origin)
+    monkeypatch.setenv("QP_LOCAL_GENERIC","1")
+    async def check():
+        async with async_playwright() as pw:
+            if not Path(pw.chromium.executable_path).exists():
+                pytest.skip("Install Chromium")
+            browser = await pw.chromium.launch()
+            try:
+                page = await browser.new_page()
+                await page.route(origin+"/",lambda route: route.fulfill(
+                    content_type="text/html",body='<label>Notes<textarea></textarea></label><label>Date<input type="date"></label><button type="button">Preview</button>'))
+                await page.goto(origin+"/")
+                engine = Engine(page,origin,[],False)
+                state = await engine.invoke("observe",{})
+                assert [c["label"] for c in state["controls"]] == ["Notes","Date","Preview"]
+                assert (await engine.invoke("fill",dict(ref=state["controls"][0]["ref"],value="Synthetic note")))["changed"]
+                assert engine.states[-1]["screenshot_sha256"]
+            finally:
+                await browser.close()
+    asyncio.run(check())

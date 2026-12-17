@@ -32,6 +32,9 @@ async def openai_loop(engine, objective):
             engine.events.append(dict(action="usage",model=reply.model,input_tokens=u.prompt_tokens,
                 output_tokens=u.completion_tokens,cached_tokens=getattr(u.prompt_tokens_details,"cached_tokens",None)))
             tokens += u.total_tokens
+            if tokens >= budget:
+                engine.end("token_budget")
+                return
             calls = reply.choices[0].message.tool_calls
             if not calls:
                 engine.end("incomplete")
