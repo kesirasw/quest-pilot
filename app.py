@@ -11,6 +11,7 @@ from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 
 from artifacts import checked_file
+from guest import registry, DETAILS
 from access import load, principal, require
 from benchmark import ORIGIN
 from policy import local_target
@@ -117,6 +118,7 @@ def asset(asset: Literal["dashboard.js","dashboard.css"],user=Depends(principal)
 @app.get("/session")
 def session(request: Request,user=Depends(principal)):
     return dict(name=user.name,tenant=user.tenant,role=user.role,
+                guests=registry(user.tenant), comparisons=sorted(DETAILS.keys() & registry(user.tenant).keys()),
                 providers=sorted(request.app.state.providers - {""}))
 
 
@@ -143,7 +145,7 @@ def audit(request: Request,user=Depends(principal)):
     return request.app.state.store.audit(user.tenant)
 
 
-def queue(request,user,origin,providers,variants,domain='store'):
+def queue(request,user,origin,providers,variants,domain='store',compare=False):
     require(user,"operator")
     key = request.headers.get("idempotency-key","")
     if not re.fullmatch("[A-Za-z0-9_-]{12,100}",key):
@@ -154,7 +156,7 @@ def queue(request,user,origin,providers,variants,domain='store'):
     if not state.store.ready():
         raise HTTPException(503,"Worker unavailable")
     try:
-        batch = state.store.submit(user,key,origin,providers,variants,state.limit,domain)
+        batch = state.store.submit(user,key,origin,providers,variants,state.limit,domain,compare)
     except Conflict as exc:
         raise HTTPException(409,str(exc)) from exc
     except Capacity as exc:
@@ -172,6 +174,14 @@ def start(request: Request,user=Depends(principal)):
     if provider not in {"openai","copilot"}:
         raise HTTPException(409,"Invalid QP_PROVIDER")
     return queue(request,user,origin,[provider],[None])
+
+
+@app.post("/guest/{site}",status_code=202)
+def guest_patrol(request: Request, site: str, compare: bool=False, user=Depends(principal)):
+    origin = registry(user.tenant).get(site)
+    if not origin or (compare and site not in DETAILS):
+        raise HTTPException(403, "Guest site unavailable")
+    return queue(request,user,origin,["copilot"],[None],site,compare)
 
 
 @app.post("/benchmark/{mode}",status_code=202)

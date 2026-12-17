@@ -3,6 +3,7 @@ from contextlib import AsyncExitStack
 from pathlib import Path
 import os
 
+import guest
 from viewer import viewer_server
 from playwright.async_api import async_playwright
 
@@ -72,13 +73,20 @@ async def reproduce(browser, origin, fixture, original):
             state["replay_screenshot_sha256"] = copy.states[state["step"]].get("screenshot_sha256")
 
 
-async def patrol(origin, events, provider, fixture=None, *, domain='store'):
+async def patrol(origin, events, provider, fixture=None, *, domain='store', compare=False):
     isolated = fixture is not None or origin == VIEWER
     if fixture is not None and origin not in (ORIGIN,"https://store.test/"):
         raise ValueError("Invalid fixture origin")
-    if not isolated and (not local_target(origin) or origin!=os.getenv("QP_ALLOWED_ORIGIN")):
+    site = domain if not isolated and guest.SITES.get(domain) == origin and domain in guest.registry(os.getenv("QP_GUEST_TENANT")) else None
+    if not isolated and not site and (not local_target(origin) or origin!=os.getenv("QP_ALLOWED_ORIGIN")):
         raise ValueError("Use authorised local synthetic origins only")
     objective = Path("prompts/benchmark.md" if fixture is not None else "prompts/customer.md").read_text(encoding="utf-8-sig")
+    if site:
+        objective += " Browse as an anonymous visitor. Open a public detail or information page via observed links and verify a specific product, room or service. Use only public information. No login, registration, cart, booking, contact or transaction. Report limitations separately from defects."
+    if compare:
+        if site not in guest.DETAILS:
+            raise ValueError("Comparison unavailable")
+        objective += guest.COMPARE
     viewer = origin == VIEWER
     async with async_playwright() as pw, AsyncExitStack() as stack:
         env = {k:v for k,v in os.environ.items() if k.upper() in {
@@ -88,8 +96,8 @@ async def patrol(origin, events, provider, fixture=None, *, domain='store'):
         try:
             if viewer:
                 origin = await stack.enter_async_context(viewer_server(browser))
-            page = await launch(browser,origin,fixture,viewer)
-            engine = Engine(page,origin,events,isolated)
+            page = await guest.open_guest(browser, site) if site else await launch(browser,origin,fixture,viewer)
+            engine = Engine(page,origin,events,isolated,site=site)
             if provider == "replay" and fixture is not None:
                 from replay import replay
                 async def act(d):

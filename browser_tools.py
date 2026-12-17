@@ -34,7 +34,8 @@ def operation(meta):
 
 
 class BrowserTools:
-    def __init__(self, page, generic=False):
+    def __init__(self, page, generic=False, permitted=None):
+        self.permitted = permitted
         self.page, self.generic = page, generic
         self.refs = {}
         self.serial = 0
@@ -52,7 +53,7 @@ class BrowserTools:
                 continue
             m = await el.evaluate(META)
             op = operation(m)
-            if not op or not m["label"]:
+            if not op or not m["label"] or (self.permitted and not self.permitted(m, op)):
                 continue
             self.serial += 1
             ref = str(self.serial)

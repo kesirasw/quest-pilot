@@ -20,3 +20,4 @@ summary{cursor:pointer;color:#145c9c}li{padding:5px;overflow-wrap:anywhere}#empt
 
 #matrix tr:last-child{font-weight:650;background:#edf8f6}
 #matrix td:first-child{text-transform:capitalize}
+#guestPanel[hidden]{display:none}

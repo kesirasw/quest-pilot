@@ -9,6 +9,7 @@
 !contracts.py
 !copilot_runtime.py
 !engine.py
+!guest.py
 !evaluate.py
 !harness.py
 !investigation.py

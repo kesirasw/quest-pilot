@@ -6,6 +6,7 @@ from pathlib import Path
 import time
 import uuid
 
+from guest import registry, compare_prices
 from investigation import investigate
 from artifacts import check_run
 from benchmark import evaluate, storefront
@@ -20,13 +21,19 @@ async def execute(run, variant):
         domain = run.get("domain","store")
         fixture = storefront(variant,domain) if variant is not None else None
         result = await asyncio.wait_for(
-            patrol(run["origin"],run["events"],run["provider"],fixture,domain=domain),
+            patrol(run["origin"],run["events"],run["provider"],fixture,domain=domain,
+                   **({"compare":True} if run.get("compare") else {})),
             timeout=LIMITS["seconds"]+90)
         run["verified_artifacts"] = check_run(run,evidence_root.get().resolve())
         if run["provider"]!="replay":
             run["investigation"] = investigate(result,run["events"])
         run["observation"] = result
         evaluate(run,variant)
+        if run.get("compare"):
+            error = compare_prices(domain, result, run["events"])
+            run["price_check"] = error or "Verified both prices and the lower-price selection"
+            if error and run.get("goal_achieved"):
+                run.update(status="incomplete", goal_achieved=False, classification="comparison_unverified")
     except asyncio.CancelledError:
         run.update(status="failed",error="WorkerStopped",classification="infrastructure_failure")
         raise
@@ -41,7 +48,7 @@ async def execute(run, variant):
 
 async def process(store, worker, claim):
     tenant,job,variant = claim
-    if variant is None and (os.getenv("QP_TARGET_TENANT")!=tenant or
+    if variant is None and registry(tenant).get(job.get("domain")) != job["origin"] and (os.getenv("QP_TARGET_TENANT")!=tenant or
                             os.getenv("QP_ALLOWED_ORIGIN")!=job["origin"]):
         job.update(status="failed",error="TargetNotAuthorised",classification="policy_denied")
         store.save(worker,job,final=True)

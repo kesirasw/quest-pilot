@@ -13,6 +13,7 @@ from artifacts import digest
 from browser_tools import BrowserTools, UNSAFE
 from contracts import TOOLS
 from policy import allowed
+import guest
 
 evidence_root = ContextVar("evidence_root",default=Path("evidence"))
 LIMITS = dict(actions=12, tools=40, tokens=100000, seconds=300)
@@ -38,9 +39,10 @@ def totals(events, provider):
 
 
 class Engine:
-    def __init__(self, page, origin, events, isolated):
+    def __init__(self, page, origin, events, isolated, *, site=None):
+        self.site = site
         self.page, self.origin, self.events = page, origin, events
-        self.controls = BrowserTools(page, generic=isolated)
+        self.controls = BrowserTools(page, generic=isolated or bool(site), permitted=guest.safe_control if site else None)
         self.isolated = isolated
         self.store = evidence_root.get() / uuid.uuid4().hex
         self.store.mkdir(parents=True)
@@ -77,10 +79,10 @@ class Engine:
             self.end("no_progress")
 
     async def capture(self, number):
-        if not self.isolated:
+        if not self.isolated and not self.site:
             return {"error": "Screenshots restricted to isolated synthetic pages"}
         path = self.store / f"{number}.png"
-        await self.page.screenshot(path=str(path), full_page=True, timeout=4000)
+        await self.page.screenshot(path=str(path), full_page=not self.site, timeout=4000)
         self.states[number-1]["screenshot"] = path.as_posix()
         self.states[number-1]["screenshot_sha256"] = digest(path)
         return {"captured": number}
@@ -93,6 +95,9 @@ class Engine:
             "(a)=>a.slice(0,40).map(e=>({text:e.innerText.slice(0,100),url:e.href}))")
         links = [x for x in links if allowed(x["url"], self.origin)
                  and len(x["url"]) <= 500 and not UNSAFE.search(x["text"])]
+        if self.site:
+            links = [dict(text=x["text"], url=url) for x in links
+                     if (url := guest.link(self.site, x["url"]))]
         controls = await self.controls.observe()
         text = (await page.locator("body").inner_text(timeout=4000))[:4000]
         state = dict(url=page.url, text=text, links=links, controls=controls,
@@ -161,7 +166,7 @@ class Engine:
         self.actions += 1
         before, digest = self.current, self.states[-1]["state"]
         target = next((c for c in before["controls"] if c["ref"] == args.get("ref")), None)
-        if self.isolated and name in {"click","fill","select"} and not target:
+        if (self.isolated or self.site) and name in {"click","fill","select"} and not target:
             target = self.recover(args["ref"],name)
             if target:
                 self.used_refs.add(args["ref"])
@@ -180,6 +185,8 @@ class Engine:
                     await busy.first.wait_for(state="hidden", timeout=2500)
                 except BrowserTimeout:
                     result["error"] = "Page is still busy. Observe again before retrying."
+        if self.site and name != "scroll":
+            await guest.settle(self.page)
         self.steps.append((name, args, target, digest))
         changed = await self.snapshot() != digest and "error" not in result
         if self.states[-1]["state"] == digest:
@@ -187,7 +194,7 @@ class Engine:
             self.states[-1]["step"] = len(self.steps)
         if changed:
             self.stalls = 0
-            if self.isolated:
+            if self.isolated or self.site:
                 await self.capture(len(self.states))
         else:
             self.stall()
@@ -215,7 +222,7 @@ class Engine:
             if name == "observe":
                 before = self.current
                 digest = await self.snapshot()
-                if self.isolated:
+                if self.isolated or self.site:
                     await self.capture(len(self.states))
                 if before and digest == self.states[-2]["state"]:
                     self.stall()
