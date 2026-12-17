@@ -22,7 +22,7 @@ async def launch(browser, origin, fixture, viewer=False):
         if r.request.method != "GET" or not allowed(url,origin):
             return await r.abort()
         if fixture is not None:
-            if url == ORIGIN:
+            if url == origin:
                 return await r.fulfill(content_type="text/html; charset=utf-8",body=fixture)
             return await r.abort()
         if viewer:
@@ -72,9 +72,9 @@ async def reproduce(browser, origin, fixture, original):
             state["replay_screenshot_sha256"] = copy.states[state["step"]].get("screenshot_sha256")
 
 
-async def patrol(origin, events, provider, fixture=None):
+async def patrol(origin, events, provider, fixture=None, *, domain='store'):
     isolated = fixture is not None or origin == VIEWER
-    if fixture is not None and origin != ORIGIN:
+    if fixture is not None and origin not in (ORIGIN,"https://store.test/"):
         raise ValueError("Invalid fixture origin")
     if not isolated and (not local_target(origin) or origin!=os.getenv("QP_ALLOWED_ORIGIN")):
         raise ValueError("Use authorised local synthetic origins only")
@@ -97,7 +97,7 @@ async def patrol(origin, events, provider, fixture=None):
                         if k in {"goal","ref"} or (k=="value" and d["operation"]!="click")})
                 async def observe():
                     return engine.current or await engine.invoke("observe",{})
-                return await replay(observe,act,events)
+                return await replay(observe,act,events,domain)
             try:
                 await asyncio.wait_for(run_agent(provider,engine,objective),LIMITS["seconds"])
             except asyncio.TimeoutError:

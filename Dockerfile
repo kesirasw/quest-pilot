@@ -8,6 +8,7 @@ RUN pip install --no-cache-dir -r requirements.txt && pip check && \
     install -d -m 0700 -o pilot -g pilot /var/lib/questpilot
 COPY *.py *.html dashboard.css dashboard.js ./
 COPY prompts/ ./prompts/
+COPY fixtures/ ./fixtures/
 
 FROM base AS api
 ENV QP_EMBED_WORKER=0 QP_USERS_FILE=/run/secrets/identities
@@ -17,7 +18,9 @@ HEALTHCHECK --interval=10s --timeout=5s --retries=6 CMD python -c "import urllib
 CMD ["python","-m","uvicorn","app:app","--host","0.0.0.0","--port","8000","--no-proxy-headers","--no-access-log"]
 
 FROM base AS browser
-RUN python -m playwright install --with-deps chromium && \
+# The Playwright installer itself starts Node, which needs libatomic on slim images.
+RUN apt-get update && apt-get install -y --no-install-recommends libatomic1 && \
+    python -m playwright install --with-deps chromium && \
     chmod -R a+rX /opt/browsers && rm -rf /var/lib/apt/lists/*
 USER 10001:10001
 CMD ["python","-m","worker"]

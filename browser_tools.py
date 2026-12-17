@@ -5,7 +5,9 @@ META = r"""e => {
  const tag=e.tagName.toLowerCase(), type=e.type||'';
  const byId=(e.getAttribute('aria-labelledby')||'').split(/\s+/)
     .map(id=>document.getElementById(id)?.innerText).filter(Boolean).join(' ');
- const label=(byId||e.getAttribute('aria-label')||e.labels?.[0]?.innerText||
+ const associated=e.labels?.[0]?.cloneNode(true);
+ associated?.querySelectorAll('select,input,textarea').forEach(x=>x.remove());
+ const label=(byId||e.getAttribute('aria-label')||associated?.textContent||
     e.innerText||e.placeholder||e.title||'').trim().slice(0,120);
  return {tag,type,label,role:e.getAttribute('role')||'',form:!!e.form,
     disabled:!!e.disabled||!!e.readOnly||e.matches('[aria-disabled=true]'),
@@ -21,6 +23,8 @@ def operation(meta):
         return None
     if tag == "input" and kind in {"text", "search", "number"}:
         return "fill"
+    if tag == "input" and kind in {"checkbox","radio"} and not meta.get("form"):
+        return "click"
     if tag == "select":
         return "select"
     if tag == "button" and (kind == "button" or (kind == "submit" and meta.get("form") is False)):
@@ -37,7 +41,9 @@ class BrowserTools:
 
     async def observe(self):
         selector = ("button,input,select,[role=button],[role=tab]" if self.generic else '[data-qp-safe="true"]')
-        handles = await self.page.locator(selector).element_handles()
+        modal = self.page.locator("dialog:modal, [role=dialog][aria-modal=true]:visible")
+        scope = modal.last if await modal.count() else self.page
+        handles = await scope.locator(selector).element_handles()
         current, result = {}, []
         for el in handles[:120]:
             if len(result) == 40:
@@ -52,6 +58,8 @@ class BrowserTools:
             ref = str(self.serial)
             current[ref] = (el, m)
             item = dict(ref=ref, operation=op, label=m["label"])
+            if m["type"] in {"checkbox","radio"}:
+                item.update(kind=m["type"],checked=await el.is_checked())
             if m["options"]:
                 item["options"] = m["options"]
             if self.generic and op in {"fill", "select"}:

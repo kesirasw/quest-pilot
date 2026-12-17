@@ -13,7 +13,7 @@ from patrol import launch
 
 async def verify(path):
     run = json.loads(path.read_text(encoding="utf-8"))
-    if run["origin"] != ORIGIN or run["fixture"] not in {"Healthy","Defective"}:
+    if run["origin"] not in (ORIGIN,"https://store.test/") or run["fixture"] not in {"Healthy","Defective"}:
         raise ValueError("Only built-in stores supported")
     folder = Path(run["observation"]["evidence_path"]).resolve()
     if not folder.is_relative_to(Path("evidence").resolve()):
@@ -22,8 +22,8 @@ async def verify(path):
     async with async_playwright() as pw:
         browser = await pw.chromium.launch()
         try:
-            page = await launch(browser,ORIGIN,storefront(run["fixture"]=="Defective"))
-            engine = Engine(page,ORIGIN,[],True)
+            page = await launch(browser,run["origin"],storefront(run["fixture"]=="Defective",run.get('domain','store')))
+            engine = Engine(page,run["origin"],[],True)
             await engine.snapshot()
             matches = {}
             ordered = sorted((e for e in run["events"] if e.get("changed") or e["action"]=="observe"),

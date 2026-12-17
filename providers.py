@@ -15,7 +15,7 @@ async def openai_loop(engine, objective):
     async with AsyncOpenAI(timeout=45,max_retries=0) as client:
         while not engine.result:
             # Compact earlier turns into goal, action summary and latest observation.
-            context = dict(goal=engine.goal, recent=recent[-4:], current=engine.current)
+            context = dict(goal=engine.goal, recent=recent[-4:], current=engine.view() if engine.current else None)
             reply = await client.chat.completions.create(
                 model=os.getenv("QP_MODEL","gpt-4.1-mini"), tools=tools, tool_choice="required",
                 parallel_tool_calls=False, max_completion_tokens=1800,

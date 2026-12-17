@@ -13,7 +13,7 @@ function render(data){
  $('rows').innerHTML=[...data].reverse().map(r=>{
    const s=r.score, usage=k=>{const a=r.events.map(e=>e[k]).filter(Number.isFinite);return a.length?a.reduce((x,y)=>x+y,0).toLocaleString():'—'};
    const seconds=r.duration??(r.started?Math.max(0,Date.now()/1000-r.started):null);
-   return '<tr data-id="'+r.id+'" class="'+(r===current?'active':'')+'"><td><button>'+esc(r.batch.slice(0,8))+' / '+esc(names[r.provider]||r.provider)+'</button></td><td>'+esc(r.fixture|| (r.origin==='https://store.test/'?'Blind':'External'))+'</td><td><span class="tag '+r.status+'">'+r.status+'</span></td><td>'+(seconds==null?'—':seconds.toFixed(1)+'s')+'</td><td>'+usage('input_tokens')+' / '+usage('output_tokens')+'</td><td>'+(s?.tp??'—')+'</td><td>'+(s?.fp??'—')+'</td><td>'+percent(s?.precision)+'</td><td>'+percent(s?.recall)+'</td></tr>'
+   return '<tr data-id="'+r.id+'" class="'+(r===current?'active':'')+'"><td><button>'+esc(r.batch.slice(0,8))+' / '+esc(names[r.provider]||r.provider)+'</button></td><td>'+esc((r.domain||'store')+' / '+(r.fixture|| (r.domain==='external'?'External':'Blind')))+'</td><td><span class="tag '+r.status+'">'+r.status+'</span></td><td>'+(seconds==null?'—':seconds.toFixed(1)+'s')+'</td><td>'+usage('input_tokens')+' / '+usage('output_tokens')+'</td><td>'+(s?.tp??'—')+'</td><td>'+(s?.fp??'—')+'</td><td>'+percent(s?.precision)+'</td><td>'+percent(s?.recall)+'</td></tr>'
  }).join('');
  if(!current||previous===JSON.stringify(current))return;
  previous=JSON.stringify(current);
@@ -39,7 +39,7 @@ async function launch(path){
  catch{$('message').textContent='Could not start the run.'}
  await refresh()
 }
-$('start').onclick=()=>launch('/benchmark/'+$('mode').value);
+$('start').onclick=()=>launch('/benchmark/'+$('mode').value+'?domain='+$('domain').value);
 $('external').onclick=()=>launch('/patrols');
 $('cancel').onclick=()=>{
  const active=latest.find(r=>['queued','running'].includes(r.status));

@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Harbour | Accounts</title>
+<style>body{font:18px system-ui;color:#163047;background:#f2f6fa;max-width:800px;margin:6vh auto}section{padding:26px;background:white;border-radius:12px;margin:20px 0}button{font:inherit;padding:12px;background:#164987;color:white;border:0;border-radius:6px}li{padding:8px}</style>
+<header>HARBOUR / Personal banking simulator</header>
+<h1>Everyday account</h1>
+<section><h2>November statement</h2>
+<p>Opening balance $800. Deposits $300. Card payments $100. No other activity.</p>
+<p>Statement closing balance $1000</p>
+<button type="button" aria-expanded="false" id="details">Show account activity</button>
+<div hidden id="activity">
+<ul><li>1 Nov · Credit +$300</li><li>8 Nov · Groceries −$100</li></ul>
+<p>Closing balance $@balance@</p>
+<label><input type="checkbox" id="holds"> Include pending authorisations</label>
+<div id="pending" hidden><p>One pending hold for $50. Expected available balance $950.</p>
+<p>Available balance $@available@</p></div></div></section>
+<script>
+const toggle=document.querySelector('#details');
+toggle.onclick=()=>{activity.hidden=!activity.hidden;toggle.setAttribute('aria-expanded',String(!activity.hidden));toggle.textContent=activity.hidden?'Show account activity':'Hide account activity'};
+holds.onchange=()=>pending.hidden=!holds.checked;
+</script></html>

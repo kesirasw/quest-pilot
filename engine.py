@@ -121,10 +121,14 @@ class Engine:
             if len(json.dumps(delta)) < len(view["text"]):
                 view.pop("text")
                 view["delta"] = delta
+        view["actions_remaining"] = max(0,LIMITS["actions"]-self.actions)
+        view["tools_remaining"] = max(0,LIMITS["tools"]-self.calls)
         return view
 
     async def perform(self, name, args):
         if name in {"click", "fill", "select"}:
+            if args.get("ref") not in {c["ref"] for c in self.current["controls"]}:
+                return {"error":"Stale reference. Choose a current control."}
             return await self.controls.act(dict(args, operation=name))
         if name == "navigate":
             if args["url"] not in [link["url"] for link in self.current["links"]]:
@@ -166,7 +170,16 @@ class Engine:
         if target:
             self.used_refs.add(target["ref"])
         result = await self.perform(name, args)
-        await self.page.wait_for_timeout(120)
+        if "error" not in result:
+            await self.page.wait_for_timeout(120)
+            # Wait for explicit asynchronous work and cap the wait for a stuck page.
+            busy = self.page.locator('[aria-busy="true"]:visible')
+            if await busy.count():
+                from playwright.async_api import TimeoutError as BrowserTimeout
+                try:
+                    await busy.first.wait_for(state="hidden", timeout=2500)
+                except BrowserTimeout:
+                    result["error"] = "Page is still busy. Observe again before retrying."
         self.steps.append((name, args, target, digest))
         changed = await self.snapshot() != digest and "error" not in result
         if self.states[-1]["state"] == digest:

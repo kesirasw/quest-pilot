@@ -45,8 +45,10 @@ def test_chromium_separate_worker(tmp_path,monkeypatch):
             errors=[]
             page.on("pageerror",lambda e:errors.append(str(e)))
             page.goto(url)
+            page.locator("#domain").select_option("travel")
             page.locator("#start").click()
             page.locator('.completed').nth(1).wait_for(timeout=60000)
+            assert page.locator("#rows").inner_text().count("travel /")==2
             page.locator("summary").first.click()
             link=page.locator("details[open] a").first.get_attribute("href")
             assert page.request.get(url+link).status==200

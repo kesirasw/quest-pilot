@@ -26,6 +26,8 @@ def test_atomic_retry_quota_and_recovery(tmp_path):
     assert len(set(ids))==1 and len(store.history("alpha"))==2
     with pytest.raises(Conflict):
         store.submit(ALICE,"first",ORIGIN,["copilot"],[True],10)
+    with pytest.raises(Conflict):
+        store.submit(ALICE,"first",ORIGIN,["replay"],[True,False],10,"travel")
     with pytest.raises(Capacity):
         enqueue(store,key="second",limit=2)
     enqueue(store,BOB)

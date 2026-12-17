@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Willow Clinic</title>
+<style>body{font:18px system-ui;color:#173b36;margin:6vh auto;max-width:820px}main,dialog{padding:30px;border:0;border-radius:16px;background:#e5f4ed}button,select{font:inherit;border:1px solid;padding:9px;border-radius:5px;background:white}dialog::backdrop{background:#142e2880}</style>
+<header>WILLOW / Appointment planner</header><h1>Explore appointments</h1>
+<main><h2>Tuesday 12 May</h2>
+<p>All times are local. Start time 09:30. Appointment duration 30 minutes.</p>
+<label>Visit format <select id="format"><option>Video</option><option>In person</option></select></label>
+<button type="button" id="preview">Preview 09:30 appointment</button>
+<p>Preview only. No appointments are reserved.</p></main>
+<dialog id="slot" aria-label="Appointment preview"><h2>Visit summary</h2>
+<div id="summary"></div><p><button type="button" id="dismiss">Back to calendar</button></p></dialog>
+<script>
+preview.onclick=()=>{
+ summary.innerText=['Tuesday 12 May',format.value,'Start time @time@','Appointment duration @duration@ minutes'].join('\n');
+ slot.showModal();
+};
+dismiss.onclick=()=>slot.close();
+</script></html>

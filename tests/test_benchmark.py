@@ -25,7 +25,7 @@ def test_comparison_is_paired(monkeypatch,tmp_path):
     user = User("anna","alpha","operator")
     seen = []
 
-    async def fake(origin, events, provider, fixture):
+    async def fake(origin, events, provider, fixture,domain):
         assert origin == ORIGIN
         seen.append((provider, fixture))
         events.extend([dict(action="observe", evidence=1, state="cart", text="Total $42"),

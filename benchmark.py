@@ -3,7 +3,7 @@ import re
 from pathlib import Path
 from contracts import Finding
 
-ORIGIN = "https://store.test/"
+ORIGIN = "https://app.test/"
 CASES = [
     ("delivery", "Shipping", 8, 18),
     ("wrap", "Gift wrap", 4, 9),
@@ -11,20 +11,47 @@ CASES = [
 ]
 
 
-def storefront(defective):
-    html = Path(__file__).with_name("store.html").read_text(encoding="utf-8-sig")
-    for key, _, normal, broken in CASES:
+# The runner and evaluator own these cases. Neither the tools nor the prompt reads them.
+DOMAINS = {
+    "store": CASES,
+    "banking": [("balance","Closing balance",1000,990),
+                ("available","Available balance",950,900)],
+    "travel": [("return","Return leg",30,45),("bag","Checked bag",20,10)],
+    "healthcare": [("time","Start time","09:30","10:30"),
+                   ("duration","Appointment duration",30,15)],
+    "insurance": [("excess","Excess",500,750),
+                  ("coverage","Bicycle cover","Included","Excluded")],
+}
+MILESTONES = {
+    "store": r"^Total \$\d+",
+    "banking": r"^Closing balance \$\d+",
+    "travel": r"^Fare breakdown$",
+    "healthcare": r"^Visit summary$",
+    "insurance": r"^Your estimate$",
+}
+
+
+def storefront(defective, domain="store"):
+    cases = DOMAINS[domain]
+    root = Path(__file__).parent
+    template = root/"store.html" if domain=="store" else root/"fixtures"/f"{domain}.html"
+    html = template.read_text(encoding="utf-8-sig")
+    for key, _, normal, broken in cases:
         html = html.replace(f"@{key}@", str(broken if defective else normal))
     return html
 
 
 def shown(text, label, amount):
-    return bool(re.search(rf"^{label} \${amount}$", text, re.M))
+    return bool(re.search(rf"^{re.escape(label)} \$?{re.escape(str(amount))}(?: kg| minutes)?$", text, re.M))
 
 
-def score(defective, findings, events):
+def canonical(value):
+    return re.sub(r"\s*(?:kg|minutes)$", "", str(value).strip().lstrip("$").casefold())
+
+
+def score(defective, findings, events, domain="store"):
     snapshots = {e["evidence"]: e for e in events if "evidence" in e}
-    truth = CASES if defective else []
+    truth = DOMAINS[domain] if defective else []
     exposed = {key for key,label,_,actual in truth if any(
         shown(e["text"],label,actual) for e in snapshots.values())}
     hits, confirmed = set(), set()
@@ -39,7 +66,7 @@ def score(defective, findings, events):
             continue
         for key, label, expected, actual in truth:
             if (f.field.strip().casefold() == label.casefold()
-                    and (str(f.expected), str(f.observed)) == (str(expected), str(actual))
+                    and (canonical(f.expected),canonical(f.observed)) == (canonical(expected),canonical(actual))
                     and shown(text,label,actual)):
                 duplicates += int(key in hits)
                 hits.add(key)
@@ -73,8 +100,9 @@ def evaluate(run, variant):
     cited = snapshots.get(result.get("evidence"),{})
     meaningful = any(e.get("changed") and e.get("after",0)<=result.get("evidence",0)
                      and e["action"] not in {"scroll","back"} for e in events)
+    domain = run.get("domain","store")
     reached = bool(cited and meaningful and (variant is None or
-                   re.search(r"^Total \$\d+",cited["text"],re.M)))
+                   re.search(MILESTONES[domain],cited["text"],re.M)))
     achieved = finished and reached and result.get("outcome") == "achieved"
     run.update(execution_finished=finished, goal_achieved=achieved,
                unique_states=len({e["state"] for e in snapshots.values()}),
@@ -85,7 +113,7 @@ def evaluate(run, variant):
     elif not meaningful or not finished:
         run["classification"]="agent_failure"
     if variant is not None and finished and reached:
-        metrics = score(variant,result["findings"],events)
+        metrics = score(variant,result["findings"],events,domain)
         if achieved:
             run["score"]=metrics
         elif result["findings"]:

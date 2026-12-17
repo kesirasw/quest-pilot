@@ -4,6 +4,7 @@
 !app.py
 !artifacts.py
 !benchmark.py
+!campaign_report.py
 !browser_tools.py
 !contracts.py
 !copilot_runtime.py
@@ -29,3 +30,5 @@
 !requirements-copilot.txt
 !prompts/
 !prompts/*.md
+!fixtures/
+!fixtures/*.html

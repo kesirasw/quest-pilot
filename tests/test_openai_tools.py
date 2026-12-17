@@ -38,6 +38,8 @@ def test_openai_uses_the_same_capabilities(monkeypatch):
         goal = ""
         result = current = None
 
+        def view(self): return self.current
+
         async def invoke(self,name,args):
             if name == "finish":
                 self.result = args

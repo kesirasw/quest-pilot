@@ -143,7 +143,7 @@ def audit(request: Request,user=Depends(principal)):
     return request.app.state.store.audit(user.tenant)
 
 
-def queue(request,user,origin,providers,variants):
+def queue(request,user,origin,providers,variants,domain='store'):
     require(user,"operator")
     key = request.headers.get("idempotency-key","")
     if not re.fullmatch("[A-Za-z0-9_-]{12,100}",key):
@@ -154,7 +154,7 @@ def queue(request,user,origin,providers,variants):
     if not state.store.ready():
         raise HTTPException(503,"Worker unavailable")
     try:
-        batch = state.store.submit(user,key,origin,providers,variants,state.limit)
+        batch = state.store.submit(user,key,origin,providers,variants,state.limit,domain)
     except Conflict as exc:
         raise HTTPException(409,str(exc)) from exc
     except Capacity as exc:
@@ -175,9 +175,11 @@ def start(request: Request,user=Depends(principal)):
 
 
 @app.post("/benchmark/{mode}",status_code=202)
-def benchmark(request: Request,mode:Literal["copilot","openai","both","replay"],user=Depends(principal)):
+def benchmark(request: Request,mode:Literal["copilot","openai","both","replay"],
+              domain:Literal["store","banking","travel","healthcare","insurance"]="store",
+              user=Depends(principal)):
     providers = ["openai","copilot"] if mode=="both" else [mode]
-    return queue(request,user,ORIGIN,providers,[True,False])
+    return queue(request,user,ORIGIN,providers,[True,False],domain)
 
 
 @app.post("/batches/{batch}/cancel",status_code=202)

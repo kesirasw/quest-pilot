@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Sunline Rail</title>
+<style>body{font:17px system-ui;margin:7vh auto;max-width:740px;color:#223040}fieldset,article{padding:28px;border:1px solid #bdc6cb;border-radius:12px}button{background:#f5b238;padding:12px;font:inherit;border:0;border-radius:6px}label{display:block;margin:14px 0}</style>
+<header>SUNLINE / Rail planner</header><h1>Harbour to Ridge</h1>
+<p>Saturday service · Outbound $40 · Return leg $30. The fare includes a checked bag of 20 kg.</p>
+<fieldset><legend>Plan a journey</legend>
+<label><input name="trip" type="radio" checked> One way</label>
+<label><input id="round" name="trip" type="radio"> Round trip</label>
+<button type="button" id="search">Find trains</button></fieldset>
+<section aria-live="polite" id="trains"></section>
+<script>
+const results=document.querySelector('#trains');
+document.querySelectorAll('input').forEach(el=>el.onchange=()=>results.replaceChildren());
+document.querySelector('#search').onclick=()=>{
+ const both=round.checked;
+ results.setAttribute('aria-busy','true');
+ results.textContent='Checking seats…';
+ setTimeout(()=>{
+   results.innerHTML='<article>09:15 · Direct · Seats available '+(both?'· Return 17:30':'')+' <button type="button" id="fare">View fare details</button></article>';
+   results.removeAttribute('aria-busy');
+   document.querySelector('#fare').onclick=()=>{
+     results.innerText=['Fare breakdown','Outbound $40',...(both?['Return leg $@return@']:[]),'Checked bag @bag@ kg','Total $'+(40+(both?@return@:0))].join('\n');
+   };
+ },360);
+};
+</script></html>

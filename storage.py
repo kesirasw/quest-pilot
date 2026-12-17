@@ -69,9 +69,9 @@ class Store:
                 "SELECT seq,actor,action,target,at FROM audit WHERE tenant=? ORDER BY seq DESC LIMIT 250",
                 (tenant,))]
 
-    def submit(self, user, key, origin, providers, variants, daily_limit):
+    def submit(self, user, key, origin, providers, variants, daily_limit, domain='store'):
         tenant, actor = user.tenant, user.name
-        signature = json.dumps([origin, providers, variants])
+        signature = json.dumps([origin,providers,variants] + ([] if domain=='store' else [domain]))
         now = time.time()
         with self.db(True) as db:
             prev = db.execute("SELECT * FROM requests WHERE tenant=? AND actor=? AND token=?",
@@ -94,7 +94,7 @@ class Store:
             random.SystemRandom().shuffle(pairs)
             for provider, variant in pairs:
                 job = dict(id=uuid.uuid4().hex,batch=batch,provider=provider,
-                           origin=origin,status="queued",events=[],created=now)
+                           origin=origin,domain=domain if variants!=[None] else "external",status="queued",events=[],created=now)
                 db.execute("""INSERT INTO jobs(id,tenant,batch,actor,created,provider,origin,variant,status,body)
                               VALUES(?,?,?,?,?,?,?,?,?,?)""",
                            (job["id"],tenant,batch,actor,now,provider,origin,variant,"queued",json.dumps(job)))

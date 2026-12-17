@@ -17,9 +17,10 @@ from storage import Store
 async def execute(run, variant):
     run.update(status="running", started=time.time())
     try:
-        fixture = storefront(variant) if variant is not None else None
+        domain = run.get("domain","store")
+        fixture = storefront(variant,domain) if variant is not None else None
         result = await asyncio.wait_for(
-            patrol(run["origin"],run["events"],run["provider"],fixture),
+            patrol(run["origin"],run["events"],run["provider"],fixture,domain=domain),
             timeout=LIMITS["seconds"]+90)
         run["verified_artifacts"] = check_run(run,evidence_root.get().resolve())
         if run["provider"]!="replay":
